@@ -419,6 +419,19 @@ span.big-play { pointer-events: none; }
 /* Anthony's YouTube handle: plain text on purpose (no link), so nobody leaves the sales page. */
 .student-video .handle { display: block; margin-top: 2px; font-size: 0.875rem; font-weight: 500; }
 .student .quote { padding: 26px 24px 22px; }
+/* Student video slider: Anthony first, Lily next. One slide shows at a time; the round arrows and dots under it switch slides and pause the other video. */
+.tslide[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) { .tslide { animation: tslide-in .4s var(--ease); } @keyframes tslide-in { from { opacity: 0; transform: translateY(8px); } } }
+.tslider-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 26px; }
+.tnav-btn { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 1.5px solid #1C1714; border-radius: 50%; background: var(--yellow-fill); color: #1C1714; cursor: pointer; box-shadow: 3px 3px 0 #1C1714; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.tnav-btn svg { width: 20px; height: 20px; }
+.tnav-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #1C1714; }
+.tnav-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #1C1714; }
+.tdots { display: flex; align-items: center; gap: 4px; }
+.tdots button { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+.tdots button::before { content: ''; width: 10px; height: 10px; border: 1.5px solid var(--ink); border-radius: 50%; transition: width .25s var(--ease), background-color .25s var(--ease); }
+.tdots button[aria-current="true"]::before { width: 24px; border-radius: 6px; background: var(--ink); }
+.tslider-label { min-width: 7.5em; font-size: 0.875rem; font-weight: 600; color: var(--ink-2); text-align: center; }
 .quotes.pair { margin-top: clamp(28px, 4vw, 40px); }
 .quotes.pair .quote { padding: 22px 22px 20px; }
 @media (min-width: 860px) { .quotes.pair { grid-template-columns: repeat(2, 1fr); } }
@@ -1106,22 +1119,48 @@ body.has-sale .sale-after { display: none !important; }
       <p class="eyebrow">In their words</p>
       <h2 class="headline">What <span class="hl">buyers say.</span></h2>
     </div>
-    <div class="student">
-      <figure class="student-video">
-        <div class="win sh-yellow">
-          <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="win-body">
-            <video class="main-video" data-controls-on-play playsinline preload="none" poster="/content-engine/media/testimonial-anthony.jpg" aria-label="Anthony Tran, a Content Engine student, on going from hours per video in Claude to the whole workflow in one place">
-              <source src="/content-engine/media/testimonial-anthony.mp4" type="video/mp4">
-            </video>
+    <div class="tslider" data-tslider>
+      <div class="student tslide" id="tslide-1" role="group" aria-roledescription="slide" aria-label="1 of 2: Anthony Tran" data-name="Anthony Tran">
+        <figure class="student-video">
+          <div class="win sh-yellow">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="win-body">
+              <video class="main-video" data-controls-on-play playsinline preload="none" poster="/content-engine/media/testimonial-anthony.jpg" aria-label="Anthony Tran, a Content Engine student, on going from hours per video in Claude to the whole workflow in one place">
+                <source src="/content-engine/media/testimonial-anthony.mp4" type="video/mp4">
+              </video>
+            </div>
           </div>
-        </div>
-        <figcaption>Anthony Tran, Content Engine student<span class="handle">@AnthonyTranAI on YouTube</span></figcaption>
-      </figure>
-      <figure class="box quote">
-        <blockquote>“I also appreciate you taking my feedback about your product and adding new features. I learned a lot from your content engine course and was able to implement my own custom video engine using Claude. The ability to use HeyGen to create an AI avatar clone has been life-changing. I’m still learning about what works for YouTube but watching your growth has inspired me to keep going.”</blockquote>
-        <figcaption>Anthony Tran, in the course hub</figcaption>
-      </figure>
+          <figcaption>Anthony Tran, Content Engine student<span class="handle">@AnthonyTranAI on YouTube</span></figcaption>
+        </figure>
+        <figure class="box quote">
+          <blockquote>“I also appreciate you taking my feedback about your product and adding new features. I learned a lot from your content engine course and was able to implement my own custom video engine using Claude. The ability to use HeyGen to create an AI avatar clone has been life-changing. I’m still learning about what works for YouTube but watching your growth has inspired me to keep going.”</blockquote>
+          <figcaption>Anthony Tran, in the course hub</figcaption>
+        </figure>
+      </div>
+      <!-- Lily's video testimonial (Google Drive folder 1sbdQuc8bkk7Vdnkule9jOvSNunBYw4No, file 1_nKphCLyq8LZ4qVeHmy3pXS76XBj3UwD, 1:45, told by her AI avatar Hani). Re-encoded to 1280px as media/testimonial-lily.mp4, poster at 3 s. The quote beside it is from the video, word for word. -->
+      <div class="student tslide" id="tslide-2" role="group" aria-roledescription="slide" aria-label="2 of 2: Lily" data-name="Lily" hidden>
+        <figure class="student-video">
+          <div class="win sh-yellow">
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="win-body">
+              <video class="main-video" data-controls-on-play playsinline preload="none" poster="/content-engine/media/testimonial-lily.jpg" aria-label="Lily, a Content Engine student, speaking through her AI avatar Hani about posting consistently after the course">
+                <source src="/content-engine/media/testimonial-lily.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <figcaption>Lily, Content Engine student<span class="handle">Told by Hani, her AI avatar · Golden Hani on Facebook, Instagram and YouTube</span></figcaption>
+        </figure>
+        <figure class="box quote">
+          <blockquote>“For more than a year, I’ve tried different things online, bought a myriad of apps and courses, yet I still struggled. … Now I find it a joy to post consistently and allow my messages to be heard.”</blockquote>
+          <figcaption>Lily, in her video</figcaption>
+        </figure>
+      </div>
+      <div class="tslider-nav">
+        <button type="button" class="tnav-btn" data-tprev aria-label="Previous testimonial" aria-controls="tslide-1 tslide-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="tdots"><button type="button" aria-label="Show Anthony Tran" aria-current="true"></button><button type="button" aria-label="Show Lily" aria-current="false"></button></div>
+        <span class="tslider-label" aria-live="polite">Anthony Tran</span>
+        <button type="button" class="tnav-btn" data-tnext aria-label="Next testimonial" aria-controls="tslide-1 tslide-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
     <!-- Lily, Content Engine student: two hub comments, word for word. The second is the opening of a longer comment. -->
     <div class="quotes pair">
@@ -1438,6 +1477,26 @@ body.has-sale .sale-after { display: none !important; }
   document.querySelectorAll('video[data-controls-on-play]').forEach(function (v) {
     v.addEventListener('click', function () { if (!v.controls) v.play().catch(function () {}); });
     v.addEventListener('play', function () { v.controls = true; });
+  });
+  /* Student testimonial slider: arrows and dots switch slides, and a video playing on the slide you leave is paused. */
+  document.querySelectorAll('[data-tslider]').forEach(function (root) {
+    var slides = root.querySelectorAll('.tslide');
+    var dots = root.querySelectorAll('.tdots button');
+    var label = root.querySelector('.tslider-label');
+    var cur = 0;
+    function show(i) {
+      i = (i + slides.length) % slides.length;
+      if (i === cur) return;
+      slides[cur].querySelectorAll('video').forEach(function (v) { v.pause(); });
+      slides[cur].hidden = true;
+      slides[i].hidden = false;
+      dots.forEach(function (d, j) { d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+      if (label) label.textContent = slides[i].dataset.name;
+      cur = i;
+    }
+    root.querySelector('[data-tprev]').addEventListener('click', function () { show(cur - 1); });
+    root.querySelector('[data-tnext]').addEventListener('click', function () { show(cur + 1); });
+    dots.forEach(function (d, j) { d.addEventListener('click', function () { show(j); }); });
   });
   document.querySelectorAll('.sample-play').forEach(function (btn) {
     var frame = btn.parentElement;
