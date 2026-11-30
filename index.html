@@ -896,6 +896,9 @@ footer {
 </script>
 </head>
 <body>
+<!-- Content Engine flash sale, until Tuesday 1 December 11:59 PM ET -->
+<style>body:not(.has-sale) .sale-only { display: none !important; } body.has-sale .sale-after { display: none !important; }</style>
+<script>if (Date.now() < Date.parse('2026-12-02T04:59:59Z')) document.body.classList.add('has-sale');</script>
 
 <!-- NAV -->
 <nav class="top-nav">
@@ -937,7 +940,7 @@ footer {
 
   <div class="hero-meta reveal reveal-d3">
     <div class="meta-item">
-      <div class="meta-value accent">From $147</div>
+      <div class="meta-value accent">From <span class="sale-only">$97</span><span class="sale-after">$147</span></div>
       <div class="meta-label">3 offer tiers</div>
     </div>
     <div class="meta-item">
@@ -1021,11 +1024,11 @@ footer {
 
       <div class="card-cta-row">
         <div>
-          <div class="card-price">$147</div>
-          <div class="card-price-compare">$297 regular price</div>
+          <div class="card-price"><span class="sale-only">$97</span><span class="sale-after">$147</span></div>
+          <div class="card-price-compare"><span class="sale-only">$147 after Tuesday 1 December</span><span class="sale-after">$297 regular price</span></div>
           <div class="card-price-label">One-time · No subscription</div>
         </div>
-        <a href="/content-engine/" class="card-btn outline-btn">Get It — $147 →</a>
+        <a href="/content-engine/" class="card-btn outline-btn"><span>Get It — <span class="sale-only">$97</span><span class="sale-after">$147</span> →</span></a>
       </div>
     </div>
 

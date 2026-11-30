@@ -467,6 +467,7 @@ span.big-play { pointer-events: none; }
 
 /* Early Black Friday bar. Shown only while body has .has-sale (set by the script under <body>), so it never shows an empty clock. */
 body:not(.has-sale) .sale-only { display: none !important; }
+body.has-sale .sale-after { display: none !important; }
 .sale-bar { position: sticky; top: 0; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; min-height: 52px; padding: 8px var(--gutter); background: var(--accent); color: var(--on-accent); border-bottom: 1.5px solid #1C1714; font-size: 0.875rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.3; text-align: center; text-decoration: none; }
 .sale-bar:hover { background: var(--accent-hover); }
 .sale-bar:focus-visible { outline: 3px solid var(--hl); outline-offset: -5px; }
@@ -476,7 +477,7 @@ body:not(.has-sale) .sale-only { display: none !important; }
 .sb-go { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1.5px solid currentColor; border-radius: 8px; font-size: 0.875rem; white-space: nowrap; }
 .sale-bar:hover .sb-go { background: #161616; border-color: #161616; color: #F5EFE7; }
 .sb-short { display: none; }
-/* Phones: "$197" sits in front of the clock (the long desktop label already says it), so the bar is two rows instead of three. */
+/* Phones: "$97" sits in front of the clock (the long desktop label already says it), so the bar is two rows instead of three. */
 .sb-price { display: none; align-self: center; margin-right: 4px; font-size: 1.0625rem; font-weight: 800; letter-spacing: 0; }
 @media (max-width: 719px) { .sb-price { display: inline; } }
 @media (max-width: 719px) { .sb-long { display: none; } .sb-short { display: inline; } .sb-go { display: none; } .sale-bar { gap: 4px 14px; padding-block: 6px; } }
@@ -601,15 +602,15 @@ body:not(.has-sale) .sale-only { display: none !important; }
 </style>
 </head>
 <body>
-<!-- EARLY BLACK FRIDAY: Live Setup $197 until Monday 1 Dec 11:59 PM ET, then $247. Same end time as the live page.
-     Every .sale-only block shows only while the sale is on. After it ends: change the $197 texts on this page and checkout to $247 by hand. -->
+<!-- FLASH SALE: Engine $97 until Tuesday 1 Dec 2026 11:59 PM ET, then $147; Live Setup $197, then $247.
+     .sale-only shows while the sale is on, .sale-after once it has ended. Both switch by themselves. -->
 <script>if (Date.now() < Date.parse('2026-12-02T04:59:59Z')) document.body.classList.add('has-sale');</script>
 <a class="skip" href="#main">Skip to content</a>
 
-<a class="sale-bar sale-only" href="#live-setup" data-sale-end="2026-12-02T04:59:59Z" aria-label="Early Black Friday: Live Setup and every bonus, a $1,125 value, for $197 until Monday 1 December, 11:59 PM ET, then $247. See what is included">
-  <span class="sb-label"><span class="sb-long">Early Black Friday · Live Setup + every bonus ($1,125 value) for $197</span><span class="sb-short">Black Friday · Live Setup + bonuses</span></span>
-  <span class="sb-clock" aria-hidden="true"><span class="sb-price">$197</span><span class="sb-box"><b data-u="d">0</b><i>d</i></span><span class="sb-box"><b data-u="h">00</b><i>h</i></span><span class="sb-box"><b data-u="m">00</b><i>m</i></span><span class="sb-box sb-sec"><b data-u="s">00</b><i>s</i></span></span>
-  <span class="sb-go">See what's included →</span>
+<a class="sale-bar sale-only" href="checkout/" data-sale-end="2026-12-02T04:59:59Z" aria-label="Flash sale: the Content Engine is $97 until Tuesday 1 December, 11:59 PM ET, then $147. Go to checkout">
+  <span class="sb-label"><span class="sb-long">Flash sale · Content Engine $97 until Tuesday 1 December</span><span class="sb-short">Flash sale · Content Engine</span></span>
+  <span class="sb-clock" aria-hidden="true"><span class="sb-price">$97</span><span class="sb-box"><b data-u="d">0</b><i>d</i></span><span class="sb-box"><b data-u="h">00</b><i>h</i></span><span class="sb-box"><b data-u="m">00</b><i>m</i></span><span class="sb-box sb-sec"><b data-u="s">00</b><i>s</i></span></span>
+  <span class="sb-go">Get it for $97 →</span>
 </a>
 
 <header class="nav">
@@ -620,7 +621,7 @@ body:not(.has-sale) .sale-only { display: none !important; }
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
       </button>
-      <a class="btn btn-compact" href="checkout/">Get the Engine · $147</a>
+      <a class="btn btn-compact" href="checkout/"><span>Get the Engine · <span class="sale-only">$97</span><span class="sale-after">$147</span></span></a>
     </div>
   </div>
 </header>
@@ -635,9 +636,9 @@ body:not(.has-sale) .sale-only { display: none !important; }
       <h1 class="display enter"><span class="hl">Post every day.</span> Without making content every day.</h1>
       <p class="lead enter enter-2">Paste any YouTube video, Reel, TikTok or article. The Content Engine is a Chrome extension that writes the script in your voice, builds the video, posts it to 9 platforms and DMs everyone who comments. You approve twice. That's your whole content day.</p>
       <div class="hero-actions enter enter-3">
-        <a class="btn" id="heroCta" href="checkout/">Get the Content Engine · $147</a>
+        <a class="btn" id="heroCta" href="checkout/"><span>Get the Content Engine · <span class="sale-only">$97</span><span class="sale-after">$147</span></span></a>
         <a class="link" href="#demo">Watch a demo ↓</a>
-        <p class="hero-fact">$147 once, <span class="strike">was $297</span>. No monthly fee.</p>
+        <p class="hero-fact"><span class="sale-only">$97</span><span class="sale-after">$147</span> once, <span class="strike">was <span class="sale-only">$147</span><span class="sale-after">$297</span></span>. No monthly fee.</p>
         <p class="hero-proof">My Facebook page: dead for 3+ years, then 680,218 views in 28 days</p>
       </div>
     </div>
@@ -1054,7 +1055,7 @@ body:not(.has-sale) .sale-only { display: none !important; }
   <div class="wrap statement">
     <p class="eyebrow">Optional, at checkout</p>
     <h2 class="headline">Want me to <span class="hl hl-pink">set it up with you?</span></h2>
-    <p class="lead" style="margin-top:10px;">Add Live Setup at checkout for $197. It is three live sessions with me, Monday to Wednesday at 11:30 AM ET, in a group of 20. Every session is recorded.</p>
+    <p class="lead" style="margin-top:10px;">Add Live Setup at checkout for <span class="sale-only">$197</span><span class="sale-after">$247</span>. It is three live sessions with me, Monday to Wednesday at 11:30 AM ET, in a group of 20. Every session is recorded.</p>
     <p class="lead" style="margin-top:10px;">In the first session we install the Chrome extension and get it running on your computer. In the second we finish the setup, and after that you can post to every platform. In the third I show you how to add the B-roll library and FX Studio to your extension, and how to use the B-roll styles on faceless long-form videos.</p>
     <!-- Every bonus is named, with its value. Same list and total as the live page and the checkout. -->
     <div class="bonus">
@@ -1066,16 +1067,16 @@ body:not(.has-sale) .sale-only { display: none !important; }
         <li><div><b>FX Studio, 190+ effects</b><span>Visual effects you pick from a list, built into your video for you.</span></div><em>$67 value</em></li>
         <li><div><b>Trial Reel Maker</b><span>One video in, several test versions out, each with its own hook and look, posted to Instagram as trial reels. It also sets up the comment-to-DM automation on Facebook and Instagram. Tick one box in Content Engine and the finished reel goes straight over.</span></div><em>$127 value</em></li>
         <li><div><b>Carousel Maker</b><span>Turn the same video into a carousel, or start one from any topic. You approve the slide copy, then it posts to LinkedIn, TikTok, Pinterest, Facebook and Instagram, and sets up the comment-to-DM automation on Facebook and Instagram.</span></div><em>$97 value</em></li>
-        <li class="sale-only"><div><b>Long-Form Studio</b><span>Full YouTube videos, 3 to 20 minutes. Type an idea or paste a blog post, YouTube video, Instagram reel or TikTok, and it writes the script for you to approve. Then it makes the finished video with B-roll: faceless in your cloned voice, with your avatar, or from a recording of you. Comes with Live Setup until Monday 1 December. More below.</span></div><em>$197 value</em></li>
+        <li class="sale-only"><div><b>Long-Form Studio</b><span>Full YouTube videos, 3 to 20 minutes. Type an idea or paste a blog post, YouTube video, Instagram reel or TikTok, and it writes the script for you to approve. Then it makes the finished video with B-roll: faceless in your cloned voice, with your avatar, or from a recording of you. Comes with Live Setup until Tuesday 1 December. More below.</span></div><em>$197 value</em></li>
         <li><div><b>Two bonus courses</b><span>AISHA Engine Foundations ($97 value) and The AI Audit Method ($127 value).</span></div><em>$224 value</em></li>
         <li><div><b>Earn 40% as an affiliate</b><span>Your own link. You earn 40% of every Content Engine sale you refer, paid to your PayPal each month.</span></div><em>40% per sale</em></li>
       </ul>
-      <p class="bonus-total">Everything above: <b>$1,125 value</b>, yours for $197 when you add Live Setup at checkout. These come only with Live Setup, along with free updates for life to the library, FX Studio, the tools and the apps.</p>
+      <p class="bonus-total">Everything above: <b>$1,125 value</b>, yours for <span class="sale-only">$197</span><span class="sale-after">$247</span> when you add Live Setup at checkout. These come only with Live Setup, along with free updates for life to the library, FX Studio, the tools and the apps.</p>
     </div>
     <div class="sale-callout sale-only" data-sale-end="2026-12-02T04:59:59Z">
       <p class="sc-tag">Early Black Friday</p>
       <p class="sc-price"><b class="num">$197</b> <s class="num" aria-label="Then $247">$247</s></p>
-      <p class="sc-when">Live Setup and every bonus at this price until <span class="nw">Monday 1 December,</span> <span class="nw">11:59 PM ET.</span> <span class="nw">Then $247.</span></p>
+      <p class="sc-when">Live Setup and every bonus at this price until <span class="nw">Tuesday 1 December,</span> <span class="nw">11:59 PM ET.</span> <span class="nw">Then $247.</span></p>
       <span class="sb-clock sc-clock" aria-hidden="true"><span class="sb-box"><b data-u="d">0</b><i>d</i></span><span class="sb-box"><b data-u="h">00</b><i>h</i></span><span class="sb-box"><b data-u="m">00</b><i>m</i></span><span class="sb-box sb-sec"><b data-u="s">00</b><i>s</i></span></span>
     </div>
     <!-- Long-Form Studio: shows only while the sale is on (.sale-only). -->
@@ -1084,7 +1085,7 @@ body:not(.has-sale) .sale-only { display: none !important; }
         <span class="lfs-tag">Until 1 December</span>
         <h3>Long-Form Studio comes with it.</h3>
         <p>An app that runs on your computer, for full YouTube videos of 3 to 20 minutes. Type an idea, or paste a link to a blog post, a YouTube video, an Instagram reel or a TikTok. It writes an outline and then the script, and you approve both. Then it makes the finished video with B-roll: faceless in your cloned voice, with your AI avatar, or from a recording of you with the dead air cut out. You check the B-roll plan before it renders.</p>
-        <p><b>$197 value.</b> It comes with Live Setup until Monday 1 December, 11:59 PM ET. After that it's sold on its own. Join before then and you keep it, with free updates for life.</p>
+        <p><b>$197 value.</b> It comes with Live Setup until Tuesday 1 December, 11:59 PM ET. After that it's sold on its own. Join before then and you keep it, with free updates for life.</p>
       </div>
       <!-- Long-Form Studio story video (Wistia cu4c2qi4ig, 1:17, made in HyperFrame_LF_Videos/video-projects/lfs-sales-story). Its cover is set inside Wistia. Sales page only: the checkout keeps tool-longform-v2.mp4. -->
       <div class="win sh-yellow lfs-video">
@@ -1146,7 +1147,7 @@ body:not(.has-sale) .sale-only { display: none !important; }
     <div class="price-card box">
       <p class="eyebrow">AI Social Hub Content Engine</p>
       <h2 class="headline">One payment and it is yours to keep.</h2>
-      <div class="price-fig"><span class="strike">$297</span><b class="num">$147</b></div>
+      <div class="price-fig"><span class="strike"><span class="sale-only">$147</span><span class="sale-after">$297</span></span><b class="num"><span class="sale-only">$97</span><span class="sale-after">$147</span></b></div>
       <p class="price-note">One time. No subscription.</p>
       <ul class="checks">
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>The Content Engine Chrome extension</span></li>
@@ -1158,7 +1159,7 @@ body:not(.has-sale) .sale-only { display: none !important; }
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Your brand settings: voice, audience, caption colours and closing line in one place, with a file per brand if you run more than one</span></li>
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>The Airtable base: every video, script, caption set and posted link logged in one table you can build on</span></li>
       </ul>
-      <a class="btn" href="checkout/">Get the Content Engine · $147</a>
+      <a class="btn" href="checkout/"><span>Get the Content Engine · <span class="sale-only">$97</span><span class="sale-after">$147</span></span></a>
       <p class="small">No subscription. Instant access by email. All sales are final, so if you have a question, <a href="mailto:ness@digicuratoragency.com">ask me first</a>.</p>
     </div>
   </div>
@@ -1229,7 +1230,7 @@ body:not(.has-sale) .sale-only { display: none !important; }
         <details>
           <summary>What a video costs</summary>
           <dl class="spec">
-            <div><dt>To me</dt><dd>$0 per video, $0 per month. The Engine is $147 once, and updates are free for life.</dd></div>
+            <div><dt>To me</dt><dd>$0 per video, $0 per month. The Engine is <span class="sale-only">$97</span><span class="sale-after">$147</span> once, and updates are free for life.</dd></div>
             <div><dt>Script</dt><dd>Covered by your Claude Code subscription, or cents through OpenRouter</dd></div>
             <div><dt>Voice</dt><dd>Cents on ElevenLabs when you use your cloned voice</dd></div>
             <div><dt>Automatic avatar</dt><dd>About $1 per minute of video in HeyGen credits. Avatar V uses about twice the credits of Avatar IV.</dd></div>
@@ -1276,8 +1277,8 @@ body:not(.has-sale) .sale-only { display: none !important; }
       <div class="rows">
         <details><summary>Will it run on my computer?</summary><div class="answer"><p>It runs on Mac (macOS 15 or newer) and on Windows 11 or Windows 10 version 22H2, 64-bit. You need 8 GB of memory and about 10 GB of free space. Windows on ARM is not supported yet.</p><p>Not sure? <a href="mailto:ness@digicuratoragency.com">Email me</a> before you buy and I'll check it with you.</p></div></details>
         <details><summary>Which accounts do I need?</summary><div class="answer"><p>Two to start: Airtable, and Claude or OpenRouter. Add ElevenLabs when you want your cloned voice, HeyGen when you want your avatar, and Blotato or Zernio when you want it to post for you. Zernio has a free tier for a couple of accounts.</p></div></details>
-        <details><summary>Can I get help setting it up?</summary><div class="answer"><p>Yes. Live Setup is three live sessions with me on Monday, Tuesday and Wednesday at 11:30 AM ET, in a group of 20. Every session is recorded. You can add it at checkout for $197.<span class="sale-only"> That is the early Black Friday price until Monday 1 December, 11:59 PM ET. Then it is $247.</span></p><p>It also comes with every bonus: the 120+ style B-roll Motion Library, Style Builder, FX Studio with 190+ effects, Trial Reel Maker, Carousel Maker, Long-Form Studio, two courses (AISHA Engine Foundations and The AI Audit Method), and 40% on every sale you refer.</p></div></details>
-        <details><summary>Is it a subscription?</summary><div class="answer"><p>No. $147 once. Updates to the Engine are free for life.</p></div></details>
+        <details><summary>Can I get help setting it up?</summary><div class="answer"><p>Yes. Live Setup is three live sessions with me on Monday, Tuesday and Wednesday at 11:30 AM ET, in a group of 20. Every session is recorded. You can add it at checkout for <span class="sale-only">$197</span><span class="sale-after">$247</span>.<span class="sale-only"> That price lasts until Tuesday 1 December, 11:59 PM ET. Then it is $247.</span></p><p>It also comes with every bonus: the 120+ style B-roll Motion Library, Style Builder, FX Studio with 190+ effects, Trial Reel Maker, Carousel Maker, Long-Form Studio, two courses (AISHA Engine Foundations and The AI Audit Method), and 40% on every sale you refer.</p></div></details>
+        <details><summary>Is it a subscription?</summary><div class="answer"><p>No. <span class="sale-only">$97</span><span class="sale-after">$147</span> once. Updates to the Engine are free for life.</p></div></details>
         <details><summary>What is your refund policy?</summary><div class="answer"><p>All Content Engine purchases are final and non-refundable. You get the software, the source code and the downloadable files the moment you buy, and they can't be taken back.</p><p>If you aren't sure it is right for you, <a href="mailto:ness@digicuratoragency.com">email me</a> before you buy and I'll answer your questions.</p></div></details>
         <details><summary>Will it post the same video twice if something fails?</summary><div class="answer"><p>No. Every successful post is recorded the moment it lands. If a run fails and you resume it, the Engine only fills in what is missing.</p></div></details>
         <details><summary>What is Faceless mode?</summary><div class="answer"><p>Pick Faceless instead of an avatar and the Engine builds the whole video from your approved script, with no face and no camera. There are eight looks: TSX Animation, Vox Collage, Papercraft, Letterpress, Chalkboard, Voxel Diorama, Stickman and Stick Figure, plus any style you make yourself.</p><p>TSX and Vox are built by a Claude agent, so they need the Claude Code CLI (the setup script installs it). Vox and Stick Figure draw their images on Kie.ai, with a spend cap per build, or on Google Flow.</p></div></details>
@@ -1285,7 +1286,7 @@ body:not(.has-sale) .sale-only { display: none !important; }
         <details><summary>Blotato or Zernio?</summary><div class="answer"><p>Either. Add the key for the one you use and pick it per run in the panel. Both post to your accounts and both create the comment-to-DM automation. Zernio has a free tier for a couple of accounts if you want to start without a paid scheduler.</p></div></details>
         <details><summary>Can I run more than one brand?</summary><div class="answer"><p>Yes. Ask Claude Code to add a brand in plain words, or add one file per brand, and a Brand menu appears in the panel. Each run uses only that brand's voice, captions, closing line, avatar and accounts. All brands share your one set of logins for HeyGen, ElevenLabs and your posting tool.</p></div></details>
         <details><summary>Can I make trial reels and carousels from my videos?</summary><div class="answer"><p>Yes, with the Trial Reel Maker and Carousel Maker that come with Live Setup. Tick "Use as trial reel base" on the review screen and the finished reel goes over, so the same script also becomes trial reel versions and a carousel. Both post for you and set up the comment-to-DM automation on Facebook and Instagram.</p></div></details>
-        <details><summary>What comes with Live Setup?</summary><div class="answer"><p>Three live setup sessions with me, all recorded, plus every bonus: the 120+ style B-roll Motion Library, Style Builder, FX Studio with 190+ effects, Trial Reel Maker and Carousel Maker (both with comment-to-DM automation), <span class="sale-only">Long-Form Studio, </span>two courses (AISHA Engine Foundations and The AI Audit Method), and 40% on every sale you refer.</p><p>Add it at checkout for $197.<span class="sale-only"> That's the early Black Friday price until Monday 1 December, 11:59 PM ET. After that it's $247, and Long-Form Studio is sold on its own.</span> The Engine on its own is $147.</p></div></details>
+        <details><summary>What comes with Live Setup?</summary><div class="answer"><p>Three live setup sessions with me, all recorded, plus every bonus: the 120+ style B-roll Motion Library, Style Builder, FX Studio with 190+ effects, Trial Reel Maker and Carousel Maker (both with comment-to-DM automation), <span class="sale-only">Long-Form Studio, </span>two courses (AISHA Engine Foundations and The AI Audit Method), and 40% on every sale you refer.</p><p>Add it at checkout for <span class="sale-only">$197</span><span class="sale-after">$247</span>.<span class="sale-only"> That price lasts until Tuesday 1 December, 11:59 PM ET. After that it's $247, and Long-Form Studio is sold on its own.</span> The Engine on its own is <span class="sale-only">$97</span><span class="sale-after">$147</span>.</p></div></details>
         <details><summary>Which platforms does it post to?</summary><div class="answer"><p>TikTok, Instagram (two accounts), YouTube Shorts, Facebook, LinkedIn, X, Threads (two accounts), Pinterest and Bluesky. It also writes a Substack Note caption for you to post by hand.</p></div></details>
       </div>
       <div class="cta"><a class="btn" href="#pricing">Get the Content Engine</a></div>
@@ -1298,8 +1299,8 @@ body:not(.has-sale) .sale-only { display: none !important; }
   <div class="final-copy">
     <p class="eyebrow">Ready when you are</p>
     <h2 class="headline">Tomorrow's post starts with <span class="hl hl-pink">one link.</span></h2>
-    <p class="lead">$147 once. No monthly fee.</p>
-    <a class="btn" href="checkout/">Get the Content Engine · $147</a>
+    <p class="lead"><span class="sale-only">$97</span><span class="sale-after">$147</span> once. No monthly fee.</p>
+    <a class="btn" href="checkout/"><span>Get the Content Engine · <span class="sale-only">$97</span><span class="sale-after">$147</span></span></a>
     <a class="link" href="mailto:ness@digicuratoragency.com">Still have questions? →</a>
   </div>
   <div class="final-pic"><img src="/content-engine/media/demo.jpg" alt="A frame from the Content Engine demo video" width="960" height="540" loading="lazy"></div>

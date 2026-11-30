@@ -10,10 +10,11 @@ gtag('js', new Date());
 gtag('config', 'G-3YCQ531SGN');
 </script>
 <script>
-/* GA4: count the sale once. ?plan= says which offer was bought (engine $147, engine_live $344, upgrade $197). */
+/* GA4: count the sale once. ?plan= says which offer was bought (engine $97 in the flash sale then $147, engine_live $294 then $394, upgrade $197). */
 (function () {
   var q = new URLSearchParams(location.search), plan = q.get('plan');
-  var value = { engine: 147, engine_live: 344, upgrade: 197 }[plan];
+  var onSale = Date.now() < Date.parse('2026-12-02T04:59:59Z') + 864e5;   // the hub accepts the sale price for 24 h more
+  var value = (onSale ? { engine: 97, engine_live: 294, upgrade: 197 } : { engine: 147, engine_live: 394, upgrade: 197 })[plan];
   if (!value) return;
   var tid = q.get('payment_intent') || '';
   var key = 'ga_purchase_' + (tid || plan);

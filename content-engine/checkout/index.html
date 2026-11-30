@@ -1241,8 +1241,9 @@ body:not(.live-over) .waitlist-only, .is-upgrade .waitlist-only { display:none !
 .co-title em { color:var(--accent); }
 .co-up-value { margin:1rem 0 0; font-family:var(--font-mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-dim); }
 .co-up-value b { font-weight:400; color:var(--accent); }
-/* Early Black Friday: .bf-only shows until Cyber Monday 1 Dec 11:59 PM ET (body.bf-on set by the script under <body>) */
+/* Flash sale: .bf-only shows until Tuesday 1 Dec 11:59 PM ET, .bf-after from then on (body.bf-on set by the script under <body>) */
 body:not(.bf-on) .bf-only { display:none !important; }
+body.bf-on .bf-after { display:none !important; }
 .live-over .co-bf { display:none !important; }   /* no Black Friday note while Live Setup is closed or full */
 .co-bf { margin:12px 0 0; padding:10px 14px; border:1px solid var(--accent); border-radius:12px; background:var(--accent-hl); font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-paper); }
 .co-bf b { color:var(--accent); font-weight:600; }
@@ -1454,7 +1455,7 @@ body:not(.bf-on) .bf-only { display:none !important; }
 <link rel="stylesheet" href="b-skin.css" />
 </head>
 <body class="sale-over">
-<script>/* Early Black Friday: Live Setup $197 until 2026-12-02T04:59:59Z, then $247 (change prices by hand on 2 Dec) */ if (Date.now() < Date.parse('2026-12-02T04:59:59Z')) document.body.classList.add('bf-on');</script>
+<script>/* Flash sale until 2026-12-02T04:59:59Z: Engine $97 (then $147), Live Setup $197 (then $247) */ if (Date.now() < Date.parse('2026-12-02T04:59:59Z')) document.body.classList.add('bf-on');</script>
 
 <nav class="top-nav">
   <a href="../" class="nav-brand">
@@ -1479,10 +1480,11 @@ body:not(.bf-on) .bf-only { display:none !important; }
       <div class="pricing-badge"><span class="bdot"></span>For Content Engine buyers</div>
       <h1 class="co-title">Add <em>Live Setup</em><br>for $197.</h1>
       <p class="co-up-value">Everything below: <b>$1,125 value</b>, yours for $197.</p>
-      <p class="co-bf bf-only">Early Black Friday price: <b>$197</b> until Monday 1 December, 11:59 PM ET. Then $247.</p>
+      <p class="co-bf bf-only">Price until Tuesday 1 December, 11:59 PM ET: <b>$197</b>. Then $247.</p>
     </div>
     <div class="pricing-badge engine-only"><span class="bdot"></span><span class="regular-only">One payment · Instant access</span></div>
     <h1 class="co-title engine-only"><span class="regular-only">Get the<br><em>Content Engine.</em></span></h1>
+    <p class="co-bf bf-only engine-only">Flash sale: <b>$97</b> until Tuesday 1 December, 11:59 PM ET. Then $147.</p>
   </header>
 
   <!-- YOUR ORDER -->
@@ -1493,7 +1495,7 @@ body:not(.bf-on) .bf-only { display:none !important; }
         <div class="co-line-name">AI Social Hub Content Engine</div>
         <div class="co-line-desc">Chrome extension + full source code. One payment, no subscription.</div>
       </div>
-      <div class="co-line-price"><s>$297</s><b data-price="engine">$147</b></div>
+      <div class="co-line-price"><s><span class="bf-only">$147</span><span class="bf-after">$297</span></s><b data-price="engine">$147</b></div>
     </div>
     <div class="co-line upgrade-only">
       <div>
@@ -1526,7 +1528,7 @@ body:not(.bf-on) .bf-only { display:none !important; }
       <span class="co-box" aria-hidden="true"></span>
       <span class="co-check-text">Yes, add Live Setup and all the bonuses for <b data-price="live">$197</b> <span class="co-check-value">($1,125 value)</span></span>
     </label>
-    <p class="co-bf bf-only">Early Black Friday price: <b>$197</b> until Monday 1 December, 11:59 PM ET. Then $247.</p>
+    <p class="co-bf bf-only">Flash sale until Tuesday 1 December, 11:59 PM ET: Engine <b>$97</b>, Live Setup <b>$197</b>. Then $147 and $247.</p>
     <p class="co-up-note" id="liveNote">Buy before 11:30 AM ET on <b data-group-monday>Monday</b> to join the group that starts that day. Buy after that and you join the following Monday. A new group of 20 starts every Monday.</p>
     <p class="co-up-note live-closed-only">This week's group is full. Sign-up opens again on <b data-group-monday>Monday</b> at 11:30 AM ET, and a new group of 20 starts every Monday. Join the waitlist below and I will email you the moment it opens.</p>
     <p class="co-up-note upgrade-only">Upgrade price for Content Engine buyers, while places last. If a session has already happened when you join, you get its replay.</p>
@@ -1630,7 +1632,7 @@ body:not(.bf-on) .bf-only { display:none !important; }
       <div class="co-tool"><div class="co-item-num">05</div><div><div class="co-item-title">Trial Reel Maker <span class="co-tag">$127 value</span></div><p>A local app that runs on your computer. One video in, several test versions out, each with its own hook and look, posted to Instagram Reels for you, so you can see which one lands. It also arms the comment-to-DM automation on Facebook and Instagram.</p><div class="co-tool-anim" role="button" tabindex="0" aria-label="Replay the Trial Reel Maker animation"><video class="tool-anim" muted playsinline preload="none" poster="/content-engine/media/tool-trialreel.jpg?v=2" data-src="/content-engine/media/tool-trialreel.mp4?v=2" aria-hidden="true"></video></div></div></div>
       <div class="co-tool"><div class="co-item-num">06</div><div><div class="co-item-title">Carousel Maker <span class="co-tag">$97 value</span></div><p>A local app that runs on your computer. Turn a video into a carousel, or start one from any topic. You approve the slide copy before anything is designed, then it posts to LinkedIn, TikTok, Pinterest, Facebook and Instagram for you. It also arms the comment-to-DM automation on Facebook and Instagram.</p><div class="co-tool-anim" role="button" tabindex="0" aria-label="Replay the Carousel Maker animation"><video class="tool-anim" muted playsinline preload="none" poster="/content-engine/media/tool-carousel.jpg?v=2" data-src="/content-engine/media/tool-carousel.mp4?v=2" aria-hidden="true"></video></div></div></div>
       <!-- Long-Form Studio: a limited extra, as on sales page B. Hides itself after the Early Black Friday end (body.bf-on), because from 2 December it is a separate product. -->
-      <div class="co-tool co-lfs bf-only"><div class="co-item-num">07</div><div><span class="co-lfs-tag">Until 1 December only</span><div class="co-item-title">Long-Form Studio <span class="co-tag">$197 value</span></div><p>An app that runs on your computer, for full YouTube videos of 3 to 20 minutes. Type an idea, or paste a link to a blog post, a YouTube video, an Instagram reel or a TikTok. It writes an outline and then the script, and you approve both. Then it makes the finished video with B-roll: faceless in your cloned voice, with your AI avatar, or from a recording of you with the dead air cut out. You check the B-roll plan before it renders.</p><p class="co-lfs-note"><b>Limited offer.</b> It comes with Live Setup until Monday 1 December, 11:59 PM ET. From 2 December it's sold on its own as a separate product. Join before then and you keep it, with free updates for life.</p><div class="co-tool-anim" role="button" tabindex="0" aria-label="Replay the Long-Form Studio animation"><video class="tool-anim" muted playsinline preload="none" poster="/content-engine/media/tool-longform-v2.jpg" data-src="/content-engine/media/tool-longform-v2.mp4" aria-hidden="true"></video></div><button class="co-lfs-watch" type="button" data-wistia="cu4c2qi4ig">▶ Watch how it works (1:17)</button></div></div>
+      <div class="co-tool co-lfs bf-only"><div class="co-item-num">07</div><div><span class="co-lfs-tag">Until 1 December only</span><div class="co-item-title">Long-Form Studio <span class="co-tag">$197 value</span></div><p>An app that runs on your computer, for full YouTube videos of 3 to 20 minutes. Type an idea, or paste a link to a blog post, a YouTube video, an Instagram reel or a TikTok. It writes an outline and then the script, and you approve both. Then it makes the finished video with B-roll: faceless in your cloned voice, with your AI avatar, or from a recording of you with the dead air cut out. You check the B-roll plan before it renders.</p><p class="co-lfs-note"><b>Limited offer.</b> It comes with Live Setup until Tuesday 1 December, 11:59 PM ET. From 2 December it's sold on its own as a separate product. Join before then and you keep it, with free updates for life.</p><div class="co-tool-anim" role="button" tabindex="0" aria-label="Replay the Long-Form Studio animation"><video class="tool-anim" muted playsinline preload="none" poster="/content-engine/media/tool-longform-v2.jpg" data-src="/content-engine/media/tool-longform-v2.mp4" aria-hidden="true"></video></div><button class="co-lfs-watch" type="button" data-wistia="cu4c2qi4ig">▶ Watch how it works (1:17)</button></div></div>
     </div>
 
     <div class="co-updates">
@@ -1806,8 +1808,9 @@ body:not(.bf-on) .bf-only { display:none !important; }
 
 <script>window.CE_CHECKOUT_API = 'https://hub.digicuratoragency.com/api/ce';</script>
 <script>
-/* Prices: the intro sale ended Sunday 1 November 11:59 PM ET; the regular price applies now. */
-const SALE_END = Date.parse('2026-11-02T04:59:59Z');
+/* Prices: the flash sale ends Tuesday 1 December 11:59 PM ET; the regular price applies after it.
+ * Same end time as the hub products (jobs/create_content_engine_product.py SALE_ENDS_AT). */
+const SALE_END = Date.parse('2026-12-02T04:59:59Z');
 /* Live Setup is always on sale, in weekly groups of 20. A group's sessions are Monday, Tuesday and
  * Wednesday at 11:30 AM ET. Buy before Monday 11:30 AM ET and you are in that Monday's group; buy after
  * it and you join the next Monday's. Same rule as the hub (pricing.py group_window_start). The page is
@@ -1823,13 +1826,14 @@ function groupStartAt(y, m, d) {   // 11:30 AM ET on that date, as epoch ms (mon
   for (const off of [4, 5]) { const t = Date.UTC(y, m, d, 11 + off, 30); const q = etParts(t); if (q.h === 11 && q.d === d) return t; }
   return Date.UTC(y, m, d, 16, 30);
 }
+const NOT_OFFERED_GROUP = Date.UTC(2026, 10, 30, 16, 30);   // flash sale buyers start 7 December
 function nextGroupStart(ms) {      // the next Monday 11:30 AM ET after `ms` (today's, if it is Monday before 11:30)
   const p = etParts(ms);
   const back = (p.wd + 6) % 7;     // days since Monday
   for (const weeks of [0, 1]) {
     const day = new Date(Date.UTC(p.y, p.m - 1, p.d - back + 7 * weeks));
     const t = groupStartAt(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate());
-    if (t > ms) return t;
+    if (t > ms && t !== NOT_OFFERED_GROUP) return t;
   }
 }
 function groupLabel(ms) {          // "Monday 9 November"
@@ -1840,7 +1844,7 @@ function groupLabel(ms) {          // "Monday 9 November"
 let LIVE_END = nextGroupStart(Date.now());
 function fillGroupDates() { document.querySelectorAll('[data-group-monday]').forEach(el => { el.textContent = groupLabel(LIVE_END); }); }
 fillGroupDates();
-const PRICES = { sale: { engine: 97, engineWas: 147, live: 197 }, regular: { engine: 147, live: 197 } };
+const PRICES = { sale: { engine: 97, live: 197 }, regular: { engine: 147, live: 247 } };
 /* Payment backend, same contract as the AICA checkout (aica/app.js):
  *   GET  {API}/config        -> { stripe, stripe_publishable_key, paypal, paypal_client_id,
  *                                 paypal_currency, success_url,
@@ -1864,7 +1868,11 @@ const body = document.body;
 const isUpgrade = new URLSearchParams(window.location.search).get('upgrade') === '1';
 if (isUpgrade) { body.classList.add('is-upgrade'); body.classList.remove('live-over'); }
 const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
-function prices() { return Date.now() > SALE_END ? PRICES.regular : PRICES.sale; }
+/* The ?upgrade=1 price is fixed in the hub (ce_upgrade.UPGRADE_PRICE_CENTS = $197); change both together. */
+function prices() {
+  const p = Date.now() > SALE_END ? PRICES.regular : PRICES.sale;
+  return isUpgrade ? { ...p, live: 197 } : p;
+}
 
 function pad(v) { return String(v).padStart(2, '0'); }
 function fill(el, sec) {
@@ -1876,7 +1884,7 @@ function fill(el, sec) {
 }
 function tick() {
   const now = Date.now();
-  if (now > SALE_END) body.classList.replace('has-sale', 'sale-over');
+  if (now > SALE_END) { body.classList.remove('bf-on'); body.classList.replace('has-sale', 'sale-over'); }
   else document.querySelectorAll('[data-sale-end]').forEach(el => fill(el, Math.floor((SALE_END - now) / 1000)));
   if (now > LIVE_END) { LIVE_END = nextGroupStart(now); fillGroupDates(); }   // 11:30 AM Monday came while the page was open
   document.querySelectorAll('[data-live-end]').forEach(el => fill(el, Math.floor((LIVE_END - now) / 1000)));

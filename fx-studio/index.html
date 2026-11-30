@@ -280,7 +280,7 @@ a { color: inherit; }
           <label class="fx-bump-yes">
             <span class="fx-arrow" aria-hidden="true">➜</span>
             <input type="checkbox" id="addEngine">
-            <span>YES, I also want the Content Engine Chrome extension! <small>(Save $150)</small></span>
+            <span>YES, I also want the Content Engine Chrome extension! <small>(Save $<span data-save="engine">150</span>)</small></span>
           </label>
           <div class="fx-bump-body">
             <p class="fx-bump-offer">Add-on: only <span data-price="engine" style="color:inherit;font-weight:800;">$147</span> <span>(reg. <s>$297</s>)</span></p>
@@ -296,10 +296,10 @@ a { color: inherit; }
           <label class="fx-bump-yes">
             <span class="fx-arrow" aria-hidden="true">➜</span>
             <input type="checkbox" id="addLive">
-            <span>YES, set it up live with me too! <small>(Save $664)</small></span>
+            <span>YES, set it up live with me too! <small>(Save $<span data-save="live">614</span>)</small></span>
           </label>
           <div class="fx-bump-body">
-            <p class="fx-bump-offer">Add-on: only <span data-price="live" style="color:inherit;font-weight:800;">$130</span> <span>($794 value)</span></p>
+            <p class="fx-bump-offer">Add-on: only <span data-price="live" style="color:inherit;font-weight:800;">$180</span> <span>($794 value)</span></p>
             <p>Three live sessions where we install the Content Engine on your computer and get you posting, plus every Live Setup bonus. Your group starts <b data-group-monday>Monday</b> at 11:30 AM ET.</p>
             <details class="fx-live-more">
               <summary>See what's in Live Setup</summary>
@@ -346,7 +346,7 @@ a { color: inherit; }
           <tbody>
             <tr><td>FX Studio + Style Builder</td><td>1</td><td data-price="fx">$67</td></tr>
             <tr id="engineRow" hidden><td>Content Engine</td><td>1</td><td data-price="engine">$147</td></tr>
-            <tr id="liveRow" hidden><td>Live Setup + bonuses</td><td>1</td><td data-price="live">$130</td></tr>
+            <tr id="liveRow" hidden><td>Live Setup + bonuses</td><td>1</td><td data-price="live">$180</td></tr>
             <tr class="fx-total"><td>Order total</td><td></td><td id="totalPrice">$67</td></tr>
           </tbody>
         </table>
@@ -542,13 +542,16 @@ a { color: inherit; }
  *                                 success_url, pricing: { currency, fx: {amount_cents}, fx_engine: {amount_cents} } }
  *   POST {API}/checkout      { name, email, plan, ref? } -> { client_secret, success_url }
  *   POST {API}/paypal/order  { name, email, plan, ref? } -> { order_id, approve_url }
- * plan is 'fx' ($67: FX Studio + Style Builder), 'fx_engine' ($214: the same + the Content Engine) or
- * 'fx_engine_live' ($344: + Live Setup for $130; only with the Engine, gone from pricing when the week's group is full).
+ * plan is 'fx' ($67: FX Studio + Style Builder), 'fx_engine' ($214, $164 in the flash sale: the same + the Content Engine) or
+ * 'fx_engine_live' ($394, $294 in the flash sale: + Live Setup; only with the Engine, gone from pricing when the week's group is full).
  * The hub sends buyers to /fx-studio/thank-you/?plan=fx|fx_engine. A plan missing from pricing is not on
  * sale: no fx means no payment here, no fx_engine hides the bonus offer. ?engine=1 arrives with it ticked.
  * Until CE_CHECKOUT_API is set the page is a design preview: no Stripe script loads, nothing is charged. */
 const API_BASE = (window.CE_CHECKOUT_API || '').replace(/\/+$/, '');
-const PRICES = { fx: 67, engine: 147, live: 130 };
+/* The Engine's flash sale ends Tuesday 1 December 11:59 PM ET (same time as the hub products).
+ * After it: Engine $147, and Live Setup adds $180 here so the total matches Engine + Live Setup ($394). */
+const ON_SALE = Date.now() < Date.parse('2026-12-02T04:59:59Z');
+const PRICES = { fx: 67, engine: ON_SALE ? 97 : 147, live: ON_SALE ? 130 : 180 };
 /* Live Setup groups: sessions Monday, Tuesday and Wednesday at 11:30 AM ET. Buy before Monday 11:30 AM ET and
  * you join that Monday's group, after it the next one. Same rule as the hub (pricing.py group_window_start). */
 const ET = 'America/New_York';
@@ -562,13 +565,14 @@ function groupStartAt(y, m, d) {
   for (const off of [4, 5]) { const t = Date.UTC(y, m, d, 11 + off, 30); const q = etParts(t); if (q.h === 11 && q.d === d) return t; }
   return Date.UTC(y, m, d, 16, 30);
 }
+const NOT_OFFERED_GROUP = Date.UTC(2026, 10, 30, 16, 30);   // flash sale buyers start 7 December
 function nextGroupStart(ms) {
   const p = etParts(ms);
   const back = (p.wd + 6) % 7;
   for (const weeks of [0, 1]) {
     const day = new Date(Date.UTC(p.y, p.m - 1, p.d - back + 7 * weeks));
     const t = groupStartAt(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate());
-    if (t > ms) return t;
+    if (t > ms && t !== NOT_OFFERED_GROUP) return t;
   }
 }
 function groupLabel(ms) {
@@ -597,6 +601,8 @@ function amountCents() {
   return (PRICES.fx + (engineOn() ? PRICES.engine : 0) + (liveOn() ? PRICES.live : 0)) * 100;
 }
 function renderTotal() {
+  const was = { engine: 297, live: 794 };
+  document.querySelectorAll('[data-save]').forEach(el => { el.textContent = was[el.dataset.save] - PRICES[el.dataset.save]; });
   document.querySelectorAll('[data-price]').forEach(el => { const v = PRICES[el.dataset.price]; if (v !== undefined) el.textContent = money(v); });
   const on = engineOn();
   document.getElementById('engineRow').hidden = !on;
