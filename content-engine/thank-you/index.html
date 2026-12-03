@@ -10,11 +10,11 @@ gtag('js', new Date());
 gtag('config', 'G-3YCQ531SGN');
 </script>
 <script>
-/* GA4: count the sale once. ?plan= says which offer was bought (engine $97 in the flash sale then $147, engine_live $294 then $394, upgrade $197). */
+/* GA4: count the sale once. ?plan= says which offer was bought (engine $97 in the flash sale then $147, engine_live $294 then $394, upgrade $197 until 3 Dec 2026, then $247). */
 (function () {
   var q = new URLSearchParams(location.search), plan = q.get('plan');
   var onSale = Date.now() < Date.parse('2026-12-02T04:59:59Z') + 864e5;   // the hub accepts the sale price for 24 h more
-  var value = (onSale ? { engine: 97, engine_live: 294, upgrade: 197 } : { engine: 147, engine_live: 394, upgrade: 197 })[plan];
+  var value = (onSale ? { engine: 97, engine_live: 294, upgrade: 197 } : { engine: 147, engine_live: 394, upgrade: 247 })[plan];
   if (!value) return;
   var tid = q.get('payment_intent') || '';
   var key = 'ga_purchase_' + (tid || plan);
@@ -30,7 +30,7 @@ gtag('config', 'G-3YCQ531SGN');
   const token = params.get('ref');
   const validTokens = ['groove', 'founder', 'vibe297'];
   // The hub checkout (hub.digicuratoragency.com/api/ce) sends buyers here with ?plan= (engine, engine_live, or
-  // upgrade for a Content Engine buyer adding Live Setup for $197).
+  // upgrade for a Content Engine buyer adding Live Setup for $247).
   const validPlans = ['engine', 'engine_live', 'upgrade'];
 
   if (!validTokens.includes(token) && !validPlans.includes(params.get('plan'))) {
@@ -797,7 +797,7 @@ footer {
 
 
 <!-- ================================================================
-     UPGRADE VERSION (?plan=upgrade): a Content Engine buyer who just added Live Setup for $197.
+     UPGRADE VERSION (?plan=upgrade): a Content Engine buyer who just added Live Setup for $247.
      They already have the account, the license key and the setup, so none of the new-buyer page applies.
      ================================================================ -->
 <div class="upgrade-only" id="upgrade-view">
@@ -827,7 +827,7 @@ footer {
       <div class="include-card reveal reveal-d1">
         <span class="include-icon">🔓</span>
         <div class="include-name">Your bonuses are unlocked</div>
-        <div class="include-desc">Open your Content Engine page in the hub. The 120+ style B-roll Motion Library, FX Studio · 190+ effects, AISHA Engine and The AI Audit Method are all there now.</div>
+        <div class="include-desc">Open your Content Engine page in the hub. Long-Form Studio, the 120+ style B-roll Motion Library, Style Builder, FX Studio · 190+ effects, Trial Reel Maker, Carousel Maker, AISHA Engine Foundations, The AI Audit Method and your 40% affiliate link are all there now.</div>
       </div>
       <div class="include-card reveal reveal-d2">
         <span class="include-icon">📅</span>
@@ -991,7 +991,7 @@ footer {
     <div class="include-card reveal reveal-d1">
       <span class="include-icon">🔌</span>
       <div class="include-name">Chrome Extension + Backend</div>
-      <div class="include-desc">The full pipeline: 5 sources in, 11 accounts out, DM automation, Faceless mode, and Record it myself. Posts through Blotato or Zernio. Runs on your machine with your keys.</div>
+      <div class="include-desc">The full pipeline: 5 sources in, 11 accounts out, DM automation, Faceless mode, and Record it myself. Each video can get its own guide page that the DM sends, with an optional email ask that saves leads to your Google Sheet. Posts through Blotato or Zernio. Runs on your machine with your keys.</div>
     </div>
     <div class="include-card reveal reveal-d2">
       <span class="include-icon">📁</span>
@@ -1068,8 +1068,8 @@ footer {
     </p>
     <div class="stack-pills reveal reveal-d3" style="justify-content:center;">
       <span class="pill">Claude Code</span>
-      <span class="pill">HeyGen Avatar IV or V</span>
-      <span class="pill">ElevenLabs V3</span>
+      <span class="pill">HeyGen Avatar 6</span>
+      <span class="pill">ElevenLabs v4</span>
       <span class="pill">Remotion</span>
       <span class="pill">Airtable</span>
       <span class="pill">Blotato or Zernio</span>

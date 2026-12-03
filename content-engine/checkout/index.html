@@ -1220,7 +1220,7 @@ footer {
 .live-over .live-open-only, .live-over .co-check, .live-over #liveNote, .live-over .co-up-clock, .live-over .co-lb-state { display:none !important; }
 body:not(.live-over) .live-closed-only { display:none !important; }
 .live-over .co-live-bonuses .co-lb-items { opacity:1 !important; }
-/* ?upgrade=1 (the hub's lesson box): a Content Engine buyer adds Live Setup for $197. The hub checks the
+/* ?upgrade=1 (the hub's lesson box): a Content Engine buyer adds Live Setup for $247. The hub checks the
    email owns the Engine, and keeps the upgrade open after Live Setup closes to new buyers, until it is full. */
 /* !important: .co-line, .co-fine etc. set their own display later in this sheet. */
 body:not(.is-upgrade) .upgrade-only { display:none !important; }
@@ -1478,8 +1478,8 @@ body.bf-on .bf-after { display:none !important; }
   <header class="co-hero">
     <div class="upgrade-only">
       <div class="pricing-badge"><span class="bdot"></span>For Content Engine buyers</div>
-      <h1 class="co-title">Add <em>Live Setup</em><br>for $197.</h1>
-      <p class="co-up-value">Everything below: <b>$1,125 value</b>, yours for $197.</p>
+      <h1 class="co-title">Add <em>Live Setup</em><br>for $247.</h1>
+      <p class="co-up-value">Everything below: <b>$1,125 value</b>, yours for $247.</p>
       <p class="co-bf bf-only">Price until Tuesday 1 December, 11:59 PM ET: <b>$197</b>. Then $247.</p>
     </div>
     <div class="pricing-badge engine-only"><span class="bdot"></span><span class="regular-only">One payment · Instant access</span></div>
@@ -1557,7 +1557,7 @@ body.bf-on .bf-after { display:none !important; }
       <div class="co-item-num">01</div>
       <div class="co-item-body">
         <div class="co-item-title">The Content Engine <span class="co-tag in">In every order</span></div>
-        <p>The Chrome extension and its full source code. Any link or idea in, a scripted, voiced, captioned short out, posted to 11 accounts across 9 platforms with the comment-to-DM automation armed.</p>
+        <p>The Chrome extension and its full source code. Any link or idea in, a scripted, voiced, captioned short out, posted to 11 accounts across 9 platforms with the comment-to-DM automation armed. New in 3.6: it writes a free guide page for every video, the DM sends it, and it can ask for an email first and save each lead to your Google Sheet.</p>
         <p class="co-engine-updates">✓ Free updates for life to the Engine: every fix and new style I add to it. No subscription. No upgrade fee.</p>
       </div>
     </div>
@@ -1863,7 +1863,7 @@ const PRICES = { sale: { engine: 97, live: 197 }, regular: { engine: 147, live: 
  * A code is checked against the buyer's email (GrowthOS members) and only for the plan it
  * was applied on; the hub checks it again on every payment call.
  * plan is 'engine', 'engine_live' or 'upgrade' (?upgrade=1: Live Setup alone for a Content Engine owner;
- *   the hub checks the email and charges $197). POST {API}/waitlist { email, name } once Live Setup closes.
+ *   the hub checks the email and charges $247). POST {API}/waitlist { email, name } once Live Setup closes.
  * Until CE_CHECKOUT_API is set the page stays
  * a design preview: no Stripe script loads and nothing is charged. */
 const API_BASE = (window.CE_CHECKOUT_API || '').replace(/\/+$/, '');
@@ -1872,10 +1872,10 @@ const body = document.body;
 const isUpgrade = new URLSearchParams(window.location.search).get('upgrade') === '1';
 if (isUpgrade) { body.classList.add('is-upgrade'); body.classList.remove('live-over'); }
 const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
-/* The ?upgrade=1 price is fixed in the hub (ce_upgrade.UPGRADE_PRICE_CENTS = $197); change both together. */
+/* The ?upgrade=1 price is fixed in the hub (ce_upgrade.UPGRADE_PRICE_CENTS = $247); change both together. */
 function prices() {
   const p = Date.now() > SALE_END ? PRICES.regular : PRICES.sale;
-  return isUpgrade ? { ...p, live: 197 } : p;
+  return isUpgrade ? { ...p, live: 247 } : p;
 }
 
 function pad(v) { return String(v).padStart(2, '0'); }
