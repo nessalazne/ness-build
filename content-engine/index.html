@@ -12,7 +12,7 @@ gtag('config', 'G-3YCQ531SGN');
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Content Engine: post every day without making content every day · AISocialHub</title>
-<meta name="description" content="Post every day without making content every day. The Content Engine is a Chrome extension that turns any video, article or idea into a finished short in your voice, posts it to 9 platforms and DMs everyone who comments. $147 once, no monthly fee.">
+<meta name="description" content="Post every day without making content every day. The Content Engine is a Chrome extension that turns any video, article or idea into a finished short in your voice, posts it to 9 platforms and DMs everyone who comments a free guide it wrote for that video. $147 once, no monthly fee.">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta name="theme-color" content="#FAF6EF">
@@ -289,10 +289,16 @@ p, dd, li { text-wrap: pretty; }
 .lfs h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; color: var(--ink); }
 .lfs p { color: var(--ink-2); }
 .lfs p b { color: var(--ink); }
+.lfs-added { font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+.lfs-more { display: grid; gap: 12px; padding-top: 20px; border-top: 1.5px solid var(--line); }
+.lfs-list { display: grid; gap: 8px 32px; width: 100%; }
+.lfs-list li { position: relative; padding-left: 26px; color: var(--ink-2); font-size: 1rem; line-height: 1.55; }
+.lfs-list li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--yellow-fill); }
 .lfs .win-body { aspect-ratio: 16 / 9; }
 .lfs-video wistia-player { display: block; width: 100%; height: 100%; }
 .lfs-video wistia-player:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/cu4c2qi4ig/swatch'); filter: blur(5px); padding-top: 56.25%; }
-@media (min-width: 860px) { .lfs { grid-template-columns: 1.1fr 1fr; gap: 36px; } }
+@media (min-width: 720px) { .lfs-list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 860px) { .lfs { grid-template-columns: 1.1fr 1fr; gap: 28px 36px; } .lfs-more { grid-column: 1 / -1; } }
 .statement .lead { margin-inline: auto; }
 
 /* Ticker */
@@ -590,6 +596,9 @@ body.has-sale .sale-after { display: none !important; }
 .bonus-list span { display: block; margin-top: 3px; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.5; }
 .bonus-list em { font-style: normal; font-weight: 700; font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; padding: 4px 10px; background: var(--pink-fill); color: #1C1714; }
 @media (max-width: 559px) { .bonus-list > li { grid-template-columns: 1fr; } .bonus-list em { justify-self: start; } }
+.bonus-list > li.bonus-star { margin: 16px 0; padding: 18px 18px 20px; border: 1.5px solid var(--ink); background: #2E2B29; box-shadow: var(--off) var(--off) 0 var(--yellow-fill); }
+.bonus-list > li.bonus-star b { font-size: 1.1875rem; }
+.bonus-tag { display: inline-block; margin-bottom: 8px; padding: 5px 12px; background: var(--yellow-fill); color: #1C1714; font-style: normal; font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .bonus-total { margin-top: 18px; color: var(--ink-2); font-size: 1rem; line-height: 1.55; }
 .bonus-total b { color: var(--ink); }
 
@@ -647,7 +656,7 @@ body.has-sale .sale-after { display: none !important; }
     <div class="hero-copy">
       <p class="eyebrow enter">For creators and solo business owners</p>
       <h1 class="display enter"><span class="hl">Post every day.</span> Without making content every day.</h1>
-      <p class="lead enter enter-2">Type a one-sentence idea, or open any YouTube video, Reel, TikTok or article. The Content Engine is a Chrome extension that writes the script in your voice, builds the video, posts it to 9 platforms and DMs everyone who comments. You approve twice. That's your whole content day.</p>
+      <p class="lead enter enter-2">Type a one-sentence idea, or open any YouTube video, Reel, TikTok or article. The Content Engine is a Chrome extension that writes the script in your voice, builds the video, posts it to 9 platforms and DMs everyone who comments a free guide it wrote for that video. You approve twice. That's your whole content day.</p>
       <div class="hero-actions enter enter-3">
         <a class="btn" id="heroCta" href="checkout/"><span>Get the Content Engine · <span class="sale-only">$97</span><span class="sale-after">$147</span></span></a>
         <a class="link" href="#demo">Watch a demo ↓</a>
@@ -931,21 +940,23 @@ body.has-sale .sale-after { display: none !important; }
     <div class="intro">
       <p class="eyebrow">Leads, not only views</p>
       <h2 class="headline">Every video <span class="hl hl-pink">collects leads</span> for you.</h2>
-      <p class="lead">Each script ends with one keyword. When someone comments it on Instagram or Facebook, they get your freebie by DM. The Engine sets that up when it posts the video.</p>
+      <p class="lead">Each script ends with one keyword. When someone comments it on Instagram or Facebook, they get a DM with a free guide the Engine wrote for that video. It sets that up when it posts the video.</p>
       <ul class="checks lead-checks">
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>A new keyword every time</b><p>Before it writes the script, it checks the keywords your older videos' DMs already use and picks a fresh one, so a new video never takes over an old DM.</p></div></li>
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>It runs while you sleep</b><p>Both Instagram accounts and your Facebook page. The DM runs in your posting tool's cloud, day and night, and a public "check your DMs" reply goes under each keyword comment.</p></div></li>
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Pick your posting tool per run</b><p>Both options post to your accounts and both set up the keyword DM. One of them has a free tier for a couple of accounts.</p></div></li>
+        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>New: it writes the freebie for you</b><p>Tick "Create a guide for this video" and Claude Code turns the video into a guide page in your brand colours, with a button to your offer at the end. The DM sends its link. Want a change? Ask for it and the link stays the same. Needs a Claude Pro or Max plan.</p></div></li>
+        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>New: ask for their email first</b><p>Turn it on and the DM asks for an email before it sends the guide. Each email lands in your own Google Sheet with the date, the keyword, the platform and the account. It works with both posting tools.</p></div></li>
       </ul>
       <div class="cta left" style="margin-top:12px;"><a class="btn" href="#pricing">Get the Content Engine</a></div>
     </div>
-    <div class="win sh-yellow" role="img" aria-label="Example: a viewer comments the keyword REPURPOSE and receives a DM with the freebie link">
+    <div class="win sh-yellow" role="img" aria-label="Example: a viewer comments the keyword REPURPOSE and receives a DM with the guide link">
       <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="thread">
         <div class="thread-label">A viewer comments on your reel</div>
         <div class="bubble them"><b>REPURPOSE</b></div>
         <div class="thread-label" style="justify-self:end;">Your DM goes out by itself</div>
-        <div class="bubble you">Hey, thanks for commenting REPURPOSE! Here's your freebie: hub.digicuratoragency.com/freebie</div>
+        <div class="bubble you">Hey, thanks for commenting REPURPOSE! Here's the free guide I made for this video: hub.digicuratoragency.com/freebie</div>
       </div>
     </div>
   </div>
@@ -986,10 +997,10 @@ body.has-sale .sale-after { display: none !important; }
       <p class="lead">Every order gets every Engine update for free, each one with its own What's New lesson in the classroom. These came out in the last few weeks.</p>
     </div>
     <ul class="updates">
+      <li class="box"><p class="up-tag">New in 3.6</p><h3 class="title">Your freebie, written for you</h3><p>Each video can come with its own guide page that Claude Code writes from the video, in your brand. The keyword DM sends it, and it can ask for an email first and save it to your Google Sheet.</p></li>
+      <li class="box sh-yellow"><p class="up-tag">New in 3.6</p><h3 class="title">Avatar 6 and your call to action</h3><p>HeyGen Avatar 6 Turbo or Pro for your talking head. And you pick how each video ends: comment a keyword, ask them to follow, your own closing line, or no call to action.</p></li>
       <li class="box"><p class="up-tag">Side panel</p><h3 class="title">Stays open next to your page</h3><p>Content Engine sits on the right of Chrome while you switch tabs, and it remembers what you typed.</p></li>
       <li class="box sh-yellow"><p class="up-tag">Several brands</p><h3 class="title">Nothing carries over</h3><p>Your own brand, a client, your employer. Pick the brand in the panel and that video uses only its voice, captions, closing line, avatar and accounts. Claude Code adds a new brand for you in plain words.</p></li>
-      <li class="box"><p class="up-tag">Video length</p><h3 class="title">Short, Medium or Long</h3><p>45 to 55, 60 to 75 or 75 to 90 seconds. The script is written to that length, and the B-roll adds scenes so a longer video keeps moving.</p></li>
-      <li class="box sh-yellow"><p class="up-tag">A new keyword every time</p><h3 class="title">One DM per video</h3><p>It checks the keywords your older videos already use and picks a fresh one, so a new video never takes over an old DM.</p></li>
       <li class="box"><p class="up-tag">Your brand's B-roll</p><h3 class="title">Your colours, your fonts, your clips</h3><p>Tell Claude Code your colours and fonts in plain words and it builds a B-roll style that is only yours. It can use your own clips and websites, and updates never touch it.</p></li>
       <li class="box sh-yellow"><p class="up-tag">Honest results</p><h3 class="title">You see what really went out</h3><p>Choose Schedule, Post now or Save only before you approve. If a step fails, Resume carries on from there without posting twice, and it picks up a HeyGen render that already started.</p></li>
     </ul>
@@ -1008,8 +1019,8 @@ body.has-sale .sale-after { display: none !important; }
     </div>
     <div class="need box sh-yellow">
       <ul class="checks">
-        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Two accounts to start</b><p>Airtable, and either Claude or OpenRouter to write your scripts.</p></div></li>
-        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Add the rest when you want them</b><p>ElevenLabs for your voice, HeyGen for your avatar, Blotato or Zernio to post. If one is missing, the Engine skips that step and keeps going.</p></div></li>
+        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Two accounts to start</b><p>A free database that keeps a record of every video, and an AI account that writes your scripts.</p></div></li>
+        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Add the rest when you want them</b><p>One for your cloned voice, one for your avatar, and a posting tool for your accounts and DMs. If one is missing, the Engine skips that step and keeps going.</p></div></li>
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>Those accounts bill you directly</b><p>I charge nothing per video and nothing per month.</p></div></li>
       </ul>
     </div>
@@ -1075,12 +1086,12 @@ body.has-sale .sale-after { display: none !important; }
       <p class="bonus-head">It comes with every bonus</p>
       <ul class="bonus-list">
         <li><div><b>3 Live Setup sessions</b><span>You set it up on your own computer while I guide you, live. Every session is recorded.</span></div><em>$297 value</em></li>
+        <li class="bonus-star"><div><i class="bonus-tag">New in Live Setup</i><b>Long-Form Studio</b><span>A local web app: it runs on your own computer and opens in your browser. It makes full YouTube videos, 3 to 20 minutes. Type an idea or paste a blog post, YouTube video, Instagram reel or TikTok, and it writes the script for you to approve. Then it makes the finished video with B-roll: faceless in your cloned voice, with your avatar, or from a recording of you. It also writes your titles and description, makes your thumbnails, and cuts Shorts from the finished video. More below.</span></div><em>$197 value</em></li>
         <li><div><b>120+ style B-roll Motion Library</b><span>2D and 3D animation and motion graphics for short videos, long videos and carousels, added to your extension so you pick a style from a list.</span></div><em>$49 value</em></li>
         <li><div><b>Style Builder</b><span>Pick a ready-made editing look and caption style, or hand Claude a reel you like and it builds a style that is only yours.</span></div><em>$67 value</em></li>
         <li><div><b>FX Studio, 190+ effects</b><span>Visual effects you pick from a list, built into your video for you.</span></div><em>$67 value</em></li>
-        <li><div><b>Trial Reel Maker</b><span>One video in, several test versions out, each with its own hook and look, posted to Instagram as trial reels. It also sets up the comment-to-DM automation on Facebook and Instagram. Tick one box in Content Engine and the finished reel goes straight over.</span></div><em>$127 value</em></li>
-        <li><div><b>Carousel Maker</b><span>Turn the same video into a carousel, or start one from any topic. You approve the slide copy, then it posts to LinkedIn, TikTok, Pinterest, Facebook and Instagram, and sets up the comment-to-DM automation on Facebook and Instagram.</span></div><em>$97 value</em></li>
-        <li class="sale-only"><div><b>Long-Form Studio</b><span>Full YouTube videos, 3 to 20 minutes. Type an idea or paste a blog post, YouTube video, Instagram reel or TikTok, and it writes the script for you to approve. Then it makes the finished video with B-roll: faceless in your cloned voice, with your avatar, or from a recording of you. Comes with Live Setup until Tuesday 1 December. More below.</span></div><em>$197 value</em></li>
+        <li><div><b>Trial Reel Maker</b><span>A local web app. One video in, several test versions out, each with its own hook and look, posted to Instagram as trial reels. It also sets up the comment-to-DM automation on Facebook and Instagram. Tick one box in Content Engine and the finished reel goes straight over.</span></div><em>$127 value</em></li>
+        <li><div><b>Carousel Maker</b><span>A local web app. Turn the same video into a carousel, or start one from any topic. You approve the slide copy, then it posts to LinkedIn, TikTok, Pinterest, Facebook and Instagram, and sets up the comment-to-DM automation on Facebook and Instagram.</span></div><em>$97 value</em></li>
         <li><div><b>Two bonus courses</b><span>AISHA Engine Foundations ($97 value) and The AI Audit Method ($127 value).</span></div><em>$224 value</em></li>
         <li><div><b>Earn 40% as an affiliate</b><span>Your own link. You earn 40% of every Content Engine sale you refer, paid to your PayPal each month.</span></div><em>40% per sale</em></li>
       </ul>
@@ -1092,18 +1103,31 @@ body.has-sale .sale-after { display: none !important; }
       <p class="sc-when">Live Setup and every bonus at this price until <span class="nw">Tuesday 1 December,</span> <span class="nw">11:59 PM ET.</span> <span class="nw">Then $247.</span></p>
       <span class="sb-clock sc-clock" aria-hidden="true"><span class="sb-box"><b data-u="d">0</b><i>d</i></span><span class="sb-box"><b data-u="h">00</b><i>h</i></span><span class="sb-box"><b data-u="m">00</b><i>m</i></span><span class="sb-box sb-sec"><b data-u="s">00</b><i>s</i></span></span>
     </div>
-    <!-- Long-Form Studio: shows only while the sale is on (.sale-only). -->
-    <div class="lfs sale-only" id="longform">
+    <!-- Long-Form Studio: a lasting Live Setup bonus, and the first one in the list above. -->
+    <div class="lfs" id="longform">
       <div class="lfs-copy">
-        <span class="lfs-tag">Until 1 December</span>
+        <span class="lfs-tag">New in Live Setup</span>
         <h3>Long-Form Studio comes with it.</h3>
-        <p>An app that runs on your computer, for full YouTube videos of 3 to 20 minutes. Type an idea, or paste a link to a blog post, a YouTube video, an Instagram reel or a TikTok. It writes an outline and then the script, and you approve both. Then it makes the finished video with B-roll: faceless in your cloned voice, with your AI avatar, or from a recording of you with the dead air cut out. You check the B-roll plan before it renders.</p>
-        <p><b>$197 value.</b> It comes with Live Setup until Tuesday 1 December, 11:59 PM ET. After that it's sold on its own. Join before then and you keep it, with free updates for life.</p>
+        <p>A local web app for full YouTube videos of 3 to 20 minutes. Type an idea, or paste a link to a blog post, a YouTube video, an Instagram reel or a TikTok. It writes an outline and then the script, and you approve both. Then it makes the finished video with B-roll: faceless in your cloned voice, with your AI avatar, or from a recording of you with the dead air cut out. You check the B-roll plan before it renders.</p>
       </div>
       <!-- Long-Form Studio story video (Wistia cu4c2qi4ig, 1:17, made in HyperFrame_LF_Videos/video-projects/lfs-sales-story). Its cover is set inside Wistia. Sales page only: the checkout keeps tool-longform-v2.mp4. -->
       <div class="win sh-yellow lfs-video">
         <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="win-body"><wistia-player media-id="cu4c2qi4ig" aspect="1.7777777777777777"></wistia-player></div>
+      </div>
+      <div class="lfs-more">
+        <p class="lfs-added">What I've added since it launched</p>
+        <ul class="lfs-list">
+          <li>A score out of 100 for the first 10 seconds of each opening.</li>
+          <li>Avatar 6. Your avatar is rendered only where your face shows, so your avatar credits go further.</li>
+          <li>A publish pack for YouTube: five titles, a description with chapters, keywords, hashtags and a comment to pin.</li>
+          <li>Four thumbnail options with your face on them.</li>
+          <li>Shorts cut from your finished video in 9:16, with your captions.</li>
+          <li>A caption for each platform, and it can post the Shorts for you.</li>
+          <li>A comment-to-DM on Instagram and Facebook for those Shorts.</li>
+          <li>Pictures in your B-roll, if you switch them on.</li>
+        </ul>
+        <p><b>$197 value.</b> It comes with Live Setup, with free updates for life.</p>
       </div>
     </div>
     <div class="cta"><a class="btn" href="checkout/?live=1">Add Live Setup at checkout</a></div>
@@ -1194,6 +1218,7 @@ body.has-sale .sale-after { display: none !important; }
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>One-command install for Mac and Windows</span></li>
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>The step-by-step video course: a lesson for every setup phase and every feature, and a What's New lesson for every update</span></li>
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Free updates for life, including every new video style</span></li>
+        <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>A free guide page for every video, sent by the keyword DM, with an optional email ask that saves each lead to your Google Sheet</span></li>
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>The full source code (extension, Node backend and every Remotion composition), so you can change how it works</span></li>
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Your license key, for personal use and yours to keep</span></li>
         <li><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>Your brand settings: voice, audience, caption colours and closing line in one place, with a file per brand if you run more than one</span></li>
@@ -1238,7 +1263,8 @@ body.has-sale .sale-after { display: none !important; }
             <div><dt>Caption sets</dt><dd>10: TikTok, Instagram, YouTube, Facebook, LinkedIn, X, Threads, Pinterest, Bluesky, and a Substack Note saved for you to post by hand. Character limits checked for each platform.</dd></div>
             <div><dt>Brands</dt><dd>As many as you run. Each video uses only its own brand's voice, captions, closing line, avatar and accounts.</dd></div>
             <div><dt>Posting options</dt><dd>Post now, schedule into the next free slot, or save without posting</dd></div>
-            <div><dt>Lead capture</dt><dd>Comment keyword to DM on Instagram and your Facebook page</dd></div>
+            <div><dt>Lead capture</dt><dd>Comment keyword to DM on Instagram and your Facebook page. The DM sends a guide page written for that video, and can ask for an email first and save it to your Google Sheet.</dd></div>
+            <div><dt>Call to action</dt><dd>Comment a keyword, ask them to follow, your own closing line, or none</dd></div>
           </dl>
         </details>
         <details>
@@ -1246,7 +1272,7 @@ body.has-sale .sale-after { display: none !important; }
           <dl class="spec">
             <div><dt>Format</dt><dd>Vertical, 1080 × 1920, 30 frames per second</dd></div>
             <div><dt>Video length</dt><dd>Short, Medium or Long: 45 to 55, 60 to 75 or 75 to 90 seconds</dd></div>
-            <div><dt>Avatar modes</dt><dd>Auto (HeyGen Avatar IV or V, rendered for you), Manual (you render it in HeyGen Studio), Record (a take you film yourself), or Faceless</dd></div>
+            <div><dt>Avatar modes</dt><dd>Auto (HeyGen Avatar 6 Turbo, Avatar 6 Pro or Avatar III, rendered for you), Manual (you render it in HeyGen Studio), Record (a take you film yourself), or Faceless</dd></div>
             <div><dt>B-roll styles</dt><dd>7: Basic, Split Card + Web, Papercraft Split, Letterpress Split, Chalkboard Split, Voxel Diorama Split, Stickman Split</dd></div>
             <div><dt>Faceless looks</dt><dd>8: TSX Animation, Vox Collage, Papercraft, Letterpress, Chalkboard, Voxel Diorama, Stickman, Stick Figure</dd></div>
             <div><dt>Your own style</dt><dd>You can add one. New styles I build arrive in free updates.</dd></div>
@@ -1262,6 +1288,7 @@ body.has-sale .sale-after { display: none !important; }
             <div><dt>For your voice</dt><dd>ElevenLabs</dd></div>
             <div><dt>For your avatar</dt><dd>HeyGen</dd></div>
             <div><dt>For posting and DMs</dt><dd>Blotato or Zernio. Zernio has a free tier for a couple of accounts.</dd></div>
+            <div><dt>For the guide page</dt><dd>A Claude Pro or Max plan, used through Claude Code. The email ask needs only a free Google Sheet.</dd></div>
             <div><dt>Optional</dt><dd>Kie.ai or Google Flow for some faceless styles, Apify, Gemini</dd></div>
             <div><dt>Record it myself</dt><dd>Needs only Airtable and a way to write scripts. No ElevenLabs and no HeyGen.</dd></div>
             <div><dt>If a key is missing</dt><dd>That one step is skipped. The run does not break.</dd></div>
@@ -1273,7 +1300,7 @@ body.has-sale .sale-after { display: none !important; }
             <div><dt>To me</dt><dd>$0 per video, $0 per month. The Engine is <span class="sale-only">$97</span><span class="sale-after">$147</span> once, and updates are free for life.</dd></div>
             <div><dt>Script</dt><dd>Covered by your Claude Code subscription, or cents through OpenRouter</dd></div>
             <div><dt>Voice</dt><dd>Cents on ElevenLabs when you use your cloned voice</dd></div>
-            <div><dt>Automatic avatar</dt><dd>About $1 per minute of video in HeyGen credits. Avatar V uses about twice the credits of Avatar IV.</dd></div>
+            <div><dt>Automatic avatar</dt><dd>About $1 per minute of video in HeyGen credits</dd></div>
             <div><dt>Manual avatar</dt><dd>Your HeyGen Studio plan credits</dd></div>
             <div><dt>Your own take</dt><dd>No voice or avatar cost</dd></div>
             <div><dt>Faceless, TSX Animation</dt><dd>The voice cost only</dd></div>
@@ -1293,7 +1320,7 @@ body.has-sale .sale-after { display: none !important; }
           <summary>Under the hood</summary>
           <dl class="spec">
             <div><dt>What you get</dt><dd>The Chrome extension, the Node backend that runs on your computer, every Remotion composition, and a license key for personal use</dd></div>
-            <div><dt>Built with</dt><dd>Claude (Claude Code or OpenRouter), ElevenLabs v4, HeyGen Avatar IV or V, Remotion and Airtable</dd></div>
+            <div><dt>Built with</dt><dd>Claude (Claude Code or OpenRouter), ElevenLabs v4, HeyGen Avatar 6, Remotion and Airtable</dd></div>
             <div><dt>Coding</dt><dd>None needed to run it. The code is yours if you want to change how it works.</dd></div>
             <div><dt>Installed for you</dt><dd>Google Chrome, Python and Playwright, the Claude Code CLI, and whisper.cpp for local transcription</dd></div>
             <div><dt>Your settings</dt><dd>One brand file holds your voice, your audience and your caption colors</dd></div>
@@ -1317,16 +1344,16 @@ body.has-sale .sale-after { display: none !important; }
       <div class="rows">
         <details><summary>Will it run on my computer?</summary><div class="answer"><p>It runs on Mac (macOS 15 or newer) and on Windows 11 or Windows 10 version 22H2, 64-bit. You need 8 GB of memory and about 10 GB of free space. Windows on ARM is not supported yet.</p><p>Not sure? <a href="mailto:ness@digicuratoragency.com">Email me</a> before you buy and I'll check it with you.</p></div></details>
         <details><summary>Which accounts do I need?</summary><div class="answer"><p>Two to start: Airtable, and Claude or OpenRouter. Add ElevenLabs when you want your cloned voice, HeyGen when you want your avatar, and Blotato or Zernio when you want it to post for you. Zernio has a free tier for a couple of accounts.</p></div></details>
-        <details><summary>Can I get help setting it up?</summary><div class="answer"><p>Yes. Live Setup is three live sessions with me on Monday, Tuesday and Wednesday at 11:30 AM ET, in a group of 20. Every session is recorded. You can add it at checkout for <span class="sale-only">$197</span><span class="sale-after">$247</span>.<span class="sale-only"> That price lasts until Tuesday 1 December, 11:59 PM ET. Then it is $247.</span></p><p>It also comes with every bonus: the 120+ style B-roll Motion Library, Style Builder, FX Studio with 190+ effects, Trial Reel Maker, Carousel Maker, Long-Form Studio, two courses (AISHA Engine Foundations and The AI Audit Method), and 40% on every sale you refer.</p></div></details>
+        <details><summary>Can I get help setting it up?</summary><div class="answer"><p>Yes. Live Setup is three live sessions with me on Monday, Tuesday and Wednesday at 11:30 AM ET, in a group of 20. Every session is recorded. You can add it at checkout for <span class="sale-only">$197</span><span class="sale-after">$247</span>.<span class="sale-only"> That price lasts until Tuesday 1 December, 11:59 PM ET. Then it is $247.</span></p><p>It also comes with every bonus: three local web apps (Long-Form Studio, Trial Reel Maker and Carousel Maker), the 120+ style B-roll Motion Library, Style Builder, FX Studio with 190+ effects, two courses (AISHA Engine Foundations and The AI Audit Method), and 40% on every sale you refer.</p></div></details>
         <details><summary>Is it a subscription?</summary><div class="answer"><p>No. <span class="sale-only">$97</span><span class="sale-after">$147</span> once. Updates to the Engine are free for life.</p></div></details>
         <details><summary>What is your refund policy?</summary><div class="answer"><p>All Content Engine purchases are final and non-refundable. You get the software, the source code and the downloadable files the moment you buy, and they can't be taken back.</p><p>If you aren't sure it is right for you, <a href="mailto:ness@digicuratoragency.com">email me</a> before you buy and I'll answer your questions.</p></div></details>
         <details><summary>Will it post the same video twice if something fails?</summary><div class="answer"><p>No. Every successful post is recorded the moment it lands. If a run fails and you resume it, the Engine only fills in what is missing.</p></div></details>
         <details><summary>What is Faceless mode?</summary><div class="answer"><p>Pick Faceless instead of an avatar and the Engine builds the whole video from your approved script, with no face and no camera. There are eight looks: TSX Animation, Vox Collage, Papercraft, Letterpress, Chalkboard, Voxel Diorama, Stickman and Stick Figure, plus any style you make yourself.</p><p>TSX and Vox are built by a Claude agent, so they need the Claude Code CLI (the setup script installs it). Vox and Stick Figure draw their images on Kie.ai, with a spend cap per build, or on Google Flow.</p></div></details>
         <details><summary>What is Record it myself?</summary><div class="answer"><p>After you approve the script, the run pauses and shows you the clean version to read. Film yourself portrait on your phone or webcam and upload the MP4, MOV or WEBM. The Engine transcribes it on your own computer, cuts the filler words, and shortens any pause over 600 ms to 200 ms. iPhone files work.</p><p>The cleaned take becomes your avatar and its audio your voiceover, so captions, B-roll, the review screen, the DMs and posting all run the same as in every other mode. On-screen captions follow what you actually said. It calls no ElevenLabs and no HeyGen. It uses whisper.cpp, a free local transcriber the setup script installs.</p></div></details>
-        <details><summary>Blotato or Zernio?</summary><div class="answer"><p>Either. Add the key for the one you use and pick it per run in the panel. Both post to your accounts and both create the comment-to-DM automation. Zernio has a free tier for a couple of accounts if you want to start without a paid scheduler.</p></div></details>
+        <details><summary>Blotato or Zernio?</summary><div class="answer"><p>Either. Add the key for the one you use and pick it per run in the panel. Both post to your accounts and both create the comment-to-DM automation, the email ask included. Zernio has a free tier for a couple of accounts if you want to start without a paid scheduler.</p></div></details>
         <details><summary>Can I run more than one brand?</summary><div class="answer"><p>Yes. Ask Claude Code to add a brand in plain words, or add one file per brand, and a Brand menu appears in the panel. Each run uses only that brand's voice, captions, closing line, avatar and accounts. All brands share your one set of logins for HeyGen, ElevenLabs and your posting tool.</p></div></details>
         <details><summary>Can I make trial reels and carousels from my videos?</summary><div class="answer"><p>Yes, with the Trial Reel Maker and Carousel Maker that come with Live Setup. Tick "Use as trial reel base" on the review screen and the finished reel goes over, so the same script also becomes trial reel versions and a carousel. Both post for you and set up the comment-to-DM automation on Facebook and Instagram.</p></div></details>
-        <details><summary>What comes with Live Setup?</summary><div class="answer"><p>Three live setup sessions with me, all recorded, plus every bonus: the 120+ style B-roll Motion Library, Style Builder, FX Studio with 190+ effects, Trial Reel Maker and Carousel Maker (both with comment-to-DM automation), <span class="sale-only">Long-Form Studio, </span>two courses (AISHA Engine Foundations and The AI Audit Method), and 40% on every sale you refer.</p><p>Add it at checkout for <span class="sale-only">$197</span><span class="sale-after">$247</span>.<span class="sale-only"> That price lasts until Tuesday 1 December, 11:59 PM ET. After that it's $247, and Long-Form Studio is sold on its own.</span> The Engine on its own is <span class="sale-only">$97</span><span class="sale-after">$147</span>.</p></div></details>
+        <details><summary>What comes with Live Setup?</summary><div class="answer"><p>Three live setup sessions with me, all recorded, plus every bonus: three local web apps, each with comment-to-DM automation (Long-Form Studio, Trial Reel Maker and Carousel Maker), the 120+ style B-roll Motion Library, Style Builder, FX Studio with 190+ effects, two courses (AISHA Engine Foundations and The AI Audit Method), and 40% on every sale you refer.</p><p>Add it at checkout for <span class="sale-only">$197</span><span class="sale-after">$247</span>.<span class="sale-only"> That price lasts until Tuesday 1 December, 11:59 PM ET. After that it's $247.</span> The Engine on its own is <span class="sale-only">$97</span><span class="sale-after">$147</span>.</p></div></details>
         <details><summary>Which platforms does it post to?</summary><div class="answer"><p>TikTok, Instagram (two accounts), YouTube Shorts, Facebook, LinkedIn, X, Threads (two accounts), Pinterest and Bluesky. It also writes a Substack Note caption for you to post by hand.</p></div></details>
       </div>
       <div class="cta"><a class="btn" href="#pricing">Get the Content Engine</a></div>

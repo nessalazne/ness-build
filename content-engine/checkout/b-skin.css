@@ -158,12 +158,15 @@ footer { border-top: 1.5px solid var(--b-ink); }
 #live .co-up-note.live-closed-only,
 .co-lb-head p.live-closed-only { display: none !important; }
 
-/* ---------- Long-Form Studio: a limited extra until 1 December, styled like the Long-Form card on sales page B ---------- */
+/* ---------- Long-Form Studio: the first Live Setup bonus, in its own block, styled like the Long-Form card on the sales page ---------- */
 .co-tool.co-lfs { margin: 10px 0 4px; padding: 18px 18px 20px; border: 1.5px solid var(--b-ink); background: var(--surface); box-shadow: var(--b-off) var(--b-off) 0 var(--b-yellow); }
 .co-tools .co-tool.co-lfs { border-top: 1.5px solid var(--b-ink); }
 .co-lfs-tag { display: inline-block; margin-bottom: 8px; padding: 5px 12px; background: var(--b-pink); color: #1C1714; border: 1.5px solid #1C1714; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .co-tool p.co-lfs-note { margin-top: 10px; color: var(--text-paper); }
 .co-lfs-note b { font-weight: 800; }
+.co-lfs-list { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.co-lfs-list li { position: relative; padding-left: 26px; font-family: var(--font-body); font-size: 1rem; line-height: 1.6; color: var(--text-dim); }
+.co-lfs-list li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--accent); }
 @media (max-width: 559px) { .co-tool.co-lfs { grid-template-columns: 1fr; } .co-tool.co-lfs > .co-item-num { padding-top: 0; } }
 
 /* ---------- Easy reading for every age (22 Nov 2026): no text under 15px, paragraphs at 16px or more, nothing faded ---------- */
