@@ -1453,7 +1453,7 @@ body.bf-on .bf-after { display:none !important; }
 (function () { try { if (!localStorage.getItem('aish-theme')) localStorage.setItem('aish-theme', window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {} })();
 </script>
 <link rel="stylesheet" href="/content-engine/checkout/b-skin.css" />
-<link rel="stylesheet" href="holiday.css" />
+<link rel="stylesheet" href="holiday.css?v=20261210" />
 </head>
 <body class="sale-over">
 <script>/* Holiday deal until Thursday 31 December 2026, 11:59 PM ET. The banner and the countdown show only before that, and never on ?upgrade=1. */ (function () { var up = new URLSearchParams(window.location.search).get('upgrade') === '1'; if (!up && Date.now() < Date.parse('2027-01-01T04:59:59Z')) document.body.classList.add('holiday-on'); })();</script>
@@ -1880,10 +1880,30 @@ body.bf-on .bf-after { display:none !important; }
     <p class="co-wl-done" id="wlDone" hidden>You're on the waitlist. I just sent you an email to confirm it, and you'll hear from me first when sign-up for the next group opens.</p>
   </section>
 
-  <!-- STUDENTS: two short quotes, word for word. Anthony's is a line from his video testimonial (the sales page has the full video);
-       Lily's is the opening of a course hub comment. No star ratings: neither of them gave one. -->
+  <!-- STUDENTS (10 Dec 2026): Anthony's and Lily's video testimonials side by side (stacked on phones), the same two videos as the sales page,
+       then two short quotes, word for word. Anthony's is a line from his video; Lily's is the opening of a course hub comment. No star ratings: neither of them gave one. -->
   <section class="co-proof" aria-label="What students say">
     <div class="kicker">From students</div>
+    <div class="hd-student-videos">
+      <figure class="hd-student-video">
+        <div class="hd-demo-frame">
+          <video playsinline preload="none" poster="/content-engine/media/testimonial-anthony.jpg" aria-label="Anthony Tran, a Content Engine student, on going from hours per video in Claude to the whole workflow in one place">
+            <source src="/content-engine/media/testimonial-anthony.mp4?v=2" type="video/mp4">
+          </video>
+          <button type="button" class="hd-student-play" aria-label="Play: Anthony Tran's video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+        </div>
+        <figcaption><b>Anthony Tran</b>, Content Engine student<span>@AnthonyTranAI on YouTube</span></figcaption>
+      </figure>
+      <figure class="hd-student-video">
+        <div class="hd-demo-frame">
+          <video playsinline preload="none" poster="/content-engine/media/testimonial-lily.jpg" aria-label="Lily, a Content Engine student, speaking through her AI avatar Hani about posting consistently after the course">
+            <source src="/content-engine/media/testimonial-lily.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="hd-student-play" aria-label="Play: Lily's video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+        </div>
+        <figcaption><b>Lily</b>, Content Engine student<span>Told by Hani, her AI avatar · Golden Hani on Facebook, Instagram and YouTube</span></figcaption>
+      </figure>
+    </div>
     <div class="testimonials-grid" style="margin-top:1.2rem;">
       <figure class="testimonial-card">
         <blockquote class="testimonial-quote">“I went through her live training, shared feedback, and she built the features I asked for. That kind of responsiveness is rare.”</blockquote>
@@ -2527,6 +2547,22 @@ document.getElementById('themeToggle').addEventListener('click', () => {
     var row = demo.closest('details');
     if (row) row.addEventListener('toggle', function () { if (!row.open) stopAll(); });
   }
+
+  /* Student testimonial videos. They start without native controls, because iPhone Safari draws its own big play button over the face
+     whenever controls are on. The corner button (or a tap on the picture) starts one, and the controls switch on once it plays.
+     Starting any video on the page pauses every other one. */
+  document.querySelectorAll('.hd-student-video').forEach(function (fig) {
+    var v = fig.querySelector('video');
+    var b = fig.querySelector('.hd-student-play');
+    var go = function () { if (!v.controls) v.play().catch(function () {}); };
+    b.addEventListener('click', go);
+    v.addEventListener('click', go);
+    v.addEventListener('play', function () { v.controls = true; b.hidden = true; });
+  });
+  document.addEventListener('play', function (e) {
+    if (e.target.tagName !== 'VIDEO' || e.target.muted) return;
+    document.querySelectorAll('video').forEach(function (o) { if (o !== e.target && !o.muted) o.pause(); });
+  }, true);
 })();
 </script>
 </body>
