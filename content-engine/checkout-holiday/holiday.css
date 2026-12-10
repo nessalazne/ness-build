@@ -1,0 +1,175 @@
+/* ================================================================
+   Holiday Deal checkout: the whole package (Engine + Live Setup + every bonus) in one order.
+   Loaded after the live checkout's stylesheet and /content-engine/checkout/b-skin.css.
+   Colours and fonts come from the b-skin tokens only.
+   The payment script on the page is the live checkout's script, unchanged: the Live Setup
+   box (#addLive) is ticked in the markup and hidden here, so the script always sells
+   the engine_live plan.
+   ================================================================ */
+
+:root { --hd-bar: 44px; }
+@media (max-width: 600px) { :root { --hd-bar: 40px; } }
+
+/* ---------- Shown only while the holiday deal runs (body.holiday-on, set by the script under <body>) ---------- */
+body:not(.holiday-on) .holiday-only { display: none !important; }
+
+/* ---------- Scrolling banner, fixed above the nav (Christmas look: red bar, cream text, candy-cane edge) ---------- */
+.hd-marquee {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 101; height: var(--hd-bar);
+  box-sizing: border-box; padding-bottom: 5px;
+  display: flex; align-items: center; overflow: hidden;
+  background: #B3261E; color: #FBF6EC;
+}
+.hd-marquee::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
+  background: repeating-linear-gradient(135deg, #FFFFFF 0 7px, #D62828 7px 14px);
+}
+.hd-marquee-track { display: flex; flex: 0 0 auto; width: max-content; animation: hd-scroll 60s linear infinite; will-change: transform; }
+.hd-marquee-group { display: flex; flex: 0 0 auto; align-items: center; white-space: nowrap; }
+.hd-marquee-group span {
+  display: inline-flex; align-items: center; padding: 0 14px;
+  font-family: var(--font-body); font-size: 1rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+}
+/* Tree, snowflake, gift between the words (was a dot). 14 spans a group, so the loop seam never repeats an icon. */
+.hd-marquee-group span::after {
+  content: ""; flex: 0 0 auto; width: 18px; height: 18px; margin-left: 28px;
+  background-color: currentColor;
+  -webkit-mask: var(--hd-icon) center / contain no-repeat; mask: var(--hd-icon) center / contain no-repeat;
+}
+.hd-marquee-group span:nth-child(3n+1) { --hd-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l5 6h-2.6l4.1 5h-2.6l4.6 5.5H3.5L8.1 12.5H5.5l4.1-5H7z'/%3E%3Crect x='10.5' y='18' width='3' height='4.5'/%3E%3C/svg%3E"); }
+.hd-marquee-group span:nth-child(3n+2) { --hd-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7'/%3E%3Cpath d='M9.5 3.6L12 6l2.5-2.4M9.5 20.4L12 18l2.5 2.4M2.9 10.5l3.4-.9-.9-3.3M21.1 13.5l-3.4.9.9 3.3M2.9 13.5l3.4.9-.9 3.3M21.1 10.5l-3.4-.9.9-3.3'/%3E%3C/g%3E%3C/svg%3E"); }
+.hd-marquee-group span:nth-child(3n) { --hd-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 8h8.3v4H2.5zM13.2 8h8.3v4h-8.3zM4 13.6h6.8V22H4zM13.2 13.6H20V22h-6.8z'/%3E%3Cpath d='M12 7.4C8.6 7.6 6.4 6 6.9 4 7.5 1.8 10.9 2.6 12 7.4zM12 7.4c3.4.2 5.6-1.4 5.1-3.4C16.5 1.8 13.1 2.6 12 7.4z'/%3E%3C/svg%3E"); }
+.hd-marquee-group span:nth-child(3n)::after { background-color: #F6D58A; }
+@keyframes hd-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+body.holiday-on .top-nav { top: var(--hd-bar); }
+body.holiday-on .co-main { padding-top: calc(var(--hd-bar) + 92px); }
+@media (max-width: 600px) { .hd-marquee-group span { font-size: 0.9375rem; padding: 0 10px; } .hd-marquee-group span::after { width: 16px; height: 16px; margin-left: 20px; } }
+
+/* ---------- Page width and columns ---------- */
+.co-main.hd { max-width: 1180px; }
+.hd-cols { display: grid; gap: clamp(1.8rem, 3vw, 2.6rem); margin-top: clamp(1.2rem, 2.4vw, 2rem); }
+@media (min-width: 1000px) {
+  .hd-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); align-items: start; }
+}
+.hd-below { max-width: 860px; margin-inline: auto; }
+.hd-side > .co-card:first-child { margin-top: 0; }
+.hd-side .co-pay { margin-top: clamp(1.4rem, 2.4vw, 1.8rem); }
+.hd-side .co-fields { grid-template-columns: 1fr; }
+.hd-side .co-line { flex-direction: column; gap: 10px; }
+.hd-side .co-assure { justify-content: flex-start; }
+
+/* ---------- Hero ---------- */
+.hd .co-hero { padding-bottom: clamp(0.6rem, 2vw, 1.2rem); }
+.hd-sub { margin: 1rem auto 0; max-width: 34em; font-family: var(--font-body); font-size: 1.125rem; line-height: 1.6; color: var(--text-dim); }
+.hd-hero-price { margin: 0.9rem 0 0; display: flex; justify-content: center; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.hd-hero-price s { font-family: var(--font-body); font-size: 1.125rem; font-weight: 600; color: var(--text-dim); }
+.hd-hero-price b { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.6rem, 5vw, 3.4rem); line-height: 1; color: var(--text-paper); }
+.hd-deadline { margin-top: clamp(1.2rem, 2.4vw, 1.6rem); }
+.hd-deadline p { margin: 0; font-family: var(--font-body); font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text-paper); }
+.hd-clock { display: inline-flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.hd-clock-unit { display: grid; justify-items: center; gap: 6px; }
+.hd-clock-unit b {
+  min-width: 2.3em; padding: 8px 6px; text-align: center;
+  background: var(--accent); color: var(--b-on-accent); border: 1.5px solid var(--b-ink);
+  font-family: var(--font-body); font-weight: 800; font-size: clamp(1.5rem, 3.4vw, 2.25rem); line-height: 1.1; font-variant-numeric: tabular-nums;
+}
+.hd-clock-unit i { font-style: normal; font-family: var(--font-body); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
+
+/* ---------- The stack: one row per item ---------- */
+.hd-stack .kicker { margin-bottom: 4px; }
+.hd-stack .co-live-bonuses, [data-theme="light"] .hd-stack .co-live-bonuses, .hd-stack .co-live-bonuses.is-unlocked {
+  margin: 0; padding: 0; border: 0; background: none;
+}
+.hd-stack .co-lb-head { display: none; }
+.hd-stack .co-lb-items { margin: 0; opacity: 1 !important; }
+.hd-row { margin-top: 12px; border: 1.5px solid var(--b-ink); background: var(--surface); }
+.hd-row > summary {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  padding: 12px; cursor: pointer; list-style: none;
+}
+.hd-row > summary::-webkit-details-marker { display: none; }
+.hd-thumb {
+  display: grid; place-items: center; width: 112px; aspect-ratio: 4 / 3; overflow: hidden;
+  border: 1.5px solid var(--b-ink); background: var(--bg);
+}
+.hd-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Rows with no picture of their own: a tile that says what the row is ("4 Live", "40%"). */
+.hd-thumb.hd-tile { align-content: center; justify-items: center; gap: 4px; border-color: #1C1714; color: #1C1714; background: var(--b-pink); }
+.hd-thumb.hd-tile b { font-family: var(--font-display); font-weight: 400; font-size: 2.25rem; line-height: 0.95; }
+.hd-thumb.hd-tile i { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-family: var(--font-body); font-size: 0.9375rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1; }
+.hd-tile-live i::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #B34E2C; }
+.hd-thumb.hd-tile-pct { background: var(--b-yellow); }
+.hd-row-title { display: block; font-family: var(--font-body); font-weight: 700; font-size: 1.125rem; line-height: 1.35; color: var(--text-paper); }
+.hd-row-title small { display: block; margin-top: 2px; font-size: 1rem; font-weight: 500; color: var(--text-dim); }
+.hd-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 8px; }
+.hd-row-meta s { font-family: var(--font-body); font-size: 1rem; font-weight: 600; color: var(--text-dim); }
+.hd-row-more {
+  display: grid; place-items: center; width: 32px; height: 32px; flex: none;
+  border: 1.5px solid #1C1714; border-radius: 50%; background: var(--b-pink); color: #1C1714;
+  font-family: var(--font-body); font-size: 1.125rem; font-weight: 500; line-height: 1; transition: transform .25s var(--ease);
+}
+.hd-row[open] .hd-row-more { transform: rotate(45deg); }
+.hd-row-body { padding: 4px 14px 18px; border-top: 1.5px solid var(--border); }
+.hd-row-body p { margin: 12px 0 0; font-family: var(--font-body); font-size: 1rem; line-height: 1.65; color: var(--text-dim); }
+.hd-row-body p.co-engine-updates { color: var(--green); font-weight: 600; }
+.hd-row-body p.co-lfs-note, .hd-row-body p.co-fx-note { color: var(--text-paper); }
+.hd-row-body .co-tool-anim { max-width: 420px; }
+/* The Style Builder recording is a 16:10 screen capture, wider than the tool animations. */
+.hd-row-body .co-tool-anim.hd-anim-wide { max-width: 560px; aspect-ratio: 16 / 10; }
+.hd-row-body a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+@media (max-width: 559px) {
+  .hd-row > summary { gap: 10px; padding: 10px; }
+  .hd-thumb { width: 84px; }
+  .hd-thumb.hd-tile b { font-size: 1.75rem; }
+  .hd-row-title { font-size: 1.0625rem; }
+}
+
+/* ---------- Totals under the stack ---------- */
+.hd-total { margin-top: clamp(1.4rem, 2.6vw, 1.8rem); padding: clamp(1.1rem, 2.4vw, 1.5rem); border: 1.5px solid var(--b-ink); background: var(--surface); box-shadow: var(--b-off) var(--b-off) 0 var(--b-yellow); }
+.hd-total-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-family: var(--font-body); font-size: 1.125rem; font-weight: 700; color: var(--text-paper); }
+.hd-total-row + .hd-total-row { margin-top: 12px; padding-top: 12px; border-top: 1.5px solid var(--border); }
+.hd-total-row s { font-size: 1.375rem; font-weight: 700; color: var(--text-dim); }
+.hd-total-row b { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.4rem, 4.4vw, 3rem); line-height: 1; color: var(--accent); }
+.hd-refund { margin: 14px 0 0; font-family: var(--font-body); font-size: 1.2rem; font-weight: 700; line-height: 1.5; color: var(--text-paper); }
+
+/* ---------- One package: nothing on this page lets a buyer take Live Setup off ---------- */
+.hd .co-check, .hd #coMissing { display: none !important; }
+body:not(.is-upgrade) .hd .live-row { display: none !important; }
+.hd .co-sum-row { gap: 16px; }
+.hd .co-sum-row s { color: var(--text-dim); white-space: nowrap; }
+/* This week's group is full (the script sets body.live-over and would sell the Engine alone): no pay form, a note instead. */
+.live-over .hd #payForm, .live-over .hd .hd-open-only { display: none !important; }
+.hd-full { margin-top: clamp(1.2rem, 2.4vw, 1.8rem); padding: clamp(1.1rem, 2.4vw, 1.5rem); border: 1.5px solid var(--b-ink); background: var(--b-pink); color: #1C1714; }
+.hd-full p { margin: 0; font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.6; color: #1C1714; }
+.hd-full p + p { margin-top: 10px; }
+.hd-full a { color: #1C1714; font-weight: 700; text-underline-offset: 3px; }
+
+/* ---------- Under the columns ---------- */
+.hd-below .co-upgrade { margin-top: clamp(2.6rem, 5vw, 3.6rem); }
+/* Student quotes: the same easy-reading sizes as the rest of the page (nothing under 15px). */
+.hd .testimonial-quote { font-size: 1.0625rem; color: var(--text-paper); }
+.hd .testimonial-name { font-family: var(--font-body); font-size: 1rem; font-weight: 700; }
+.hd .testimonial-role, .hd .testimonial-handle { font-family: var(--font-body); font-size: 0.9375rem; color: var(--text-dim); }
+.hd .testimonial-card { border-radius: 0; border: 1.5px solid var(--b-ink); background: var(--surface); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hd-marquee-track { animation: none; }
+  .hd-row-more { transition: none; }
+}
+
+/* ---------- Demo videos inside the Content Engine row: the same three tabs as the sales page ---------- */
+.hd-demo { margin-top: 4px; border: 1.5px solid var(--b-ink); background: var(--bg); }
+.hd-demo-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; border-bottom: 1.5px solid var(--b-ink); }
+.hd-demo-tab {
+  min-height: 44px; padding: 0 16px; border: 1.5px solid var(--b-ink); border-radius: 8px; background: transparent; color: var(--text);
+  font-family: var(--font-body); font-size: 0.9375rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+  transition: background-color .2s var(--ease), color .2s var(--ease);
+}
+.hd-demo-tab:hover { background: var(--surface); }
+.hd-demo-tab[aria-selected="true"] { background: var(--accent); color: var(--b-on-accent); }
+.hd-demo-frame { aspect-ratio: 16 / 9; background: #000; }
+.hd-demo-frame video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hd-row-body p.hd-demo-note { margin: 0; padding: 12px 14px; border-top: 1.5px solid var(--b-ink); }
+@media (max-width: 519px) { .hd-demo-tab { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .hd-demo-tab { transition: none; } }
+.hd-refund a { color: var(--accent); font-weight: 700; text-underline-offset: 3px; white-space: nowrap; }
