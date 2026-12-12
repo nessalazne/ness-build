@@ -524,7 +524,7 @@ body.has-sale .sale-after { display: none !important; }
 .inside-video { width: 100%; margin-top: clamp(2rem, 4vw, 2.75rem); max-width: 920px; margin-inline: auto; }
 .inside-video .win-body { aspect-ratio: 16 / 9; }
 .inside-video wistia-player { display: block; width: 100%; height: 100%; }
-.inside-video wistia-player:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/ez3r71l4fq/swatch'); filter: blur(5px); padding-top: 56.25%; }
+.inside-video wistia-player:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/pqyufly98v/swatch'); filter: blur(5px); padding-top: 56.25%; }
 .inside-note { margin-top: 14px; text-align: center; font-size: 0.9375rem; color: var(--ink-2); }
 .inside-list { width: 100%; max-width: 920px; margin: clamp(1.5rem, 3vw, 2rem) auto 0; display: grid; text-align: left; }
 .inside-list > li { display: grid; gap: 2px 24px; padding: 14px 0; border-top: 1px solid var(--line); line-height: 1.5; }
@@ -1039,7 +1039,7 @@ body.has-sale .sale-after { display: none !important; }
   </div>
 </section>
 
-<!-- 11b. Inside the classroom: the course tour (Wistia ez3r71l4fq, 2:31). Needs no change when the video is replaced inside Wistia. -->
+<!-- 11b. Inside the classroom: the course tour v3 (Wistia pqyufly98v, 2:33, 12 Dec 2026; v2 was ez3r71l4fq). Needs no change when the video is replaced inside Wistia. -->
 <section class="section band-white" id="inside">
   <span id="classroom" aria-hidden="true"></span>
   <div class="wrap statement">
@@ -1048,7 +1048,7 @@ body.has-sale .sale-after { display: none !important; }
     <p class="lead" style="margin-top:10px;">You don't need to know code. The classroom walks you through it one short video at a time, on a Mac or a Windows PC. This tour takes about two and a half minutes.</p>
     <div class="win inside-video">
       <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="win-body"><wistia-player media-id="ez3r71l4fq" aspect="1.7777777777777777"></wistia-player></div>
+      <div class="win-body"><wistia-player media-id="pqyufly98v" aspect="1.7777777777777777"></wistia-player></div>
     </div>
     <ul class="inside-list">
       <li><b>Setup course</b><span>Phase 0 to Phase 7, on Mac and Windows.</span></li>
@@ -1538,7 +1538,7 @@ body.has-sale .sale-after { display: none !important; }
 
 /* Wistia videos (classroom tour in #inside, Long-Form Studio story in #longform): load the scripts once a video is near the screen, so the rest of the page loads without them. player.js loads once. */
 (function () {
-  var hosts = [['inside', 'ez3r71l4fq'], ['longform', 'cu4c2qi4ig']];
+  var hosts = [['inside', 'pqyufly98v'], ['longform', 'cu4c2qi4ig']];
   var player = false;
   hosts.forEach(function (h) {
     var host = document.getElementById(h[0]);
