@@ -20,10 +20,19 @@ gtag('config', 'G-3YCQ531SGN');
   var onSale = Date.now() < Date.parse('2026-12-02T04:59:59Z') + 864e5;   // the hub accepts the sale price for 24 h more
   var value = (onSale ? { engine: 97, engine_live: 294, upgrade: 197 } : { engine: 147, engine_live: 394, upgrade: 247 })[plan];
   if (!value) return;
+  /* A code like XMAS50 lowers the price: the holiday checkout saved what the buyer saw as the total when
+     they pressed Pay (cePackagePaid). Used only when it is below the list price, then cleared. */
+  var code = '';
+  try {
+    var paid = JSON.parse(localStorage.getItem('cePackagePaid') || 'null');
+    localStorage.removeItem('cePackagePaid');
+    if (paid && paid.value > 0 && paid.value < value) { value = paid.value; code = String(paid.code || '').slice(0, 40); }
+  } catch (e) {}
   var tid = q.get('payment_intent') || '';
   var key = 'ga_purchase_' + (tid || plan);
   try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) {}
   var ev = { currency: 'USD', value: value, items: [{ item_id: plan, item_name: 'Content Engine ' + plan, price: value, quantity: 1 }] };
+  if (code) ev.coupon = code;
   if (tid) ev.transaction_id = tid;
   gtag('event', 'purchase', ev);
 })();
@@ -1042,6 +1051,9 @@ footer {
     </p>
     <p class="body-text reveal reveal-d2" style="margin-top:1rem;">
       Everything below is on your Content Engine page in the hub. The Motion Library and the two courses open when your refund window ends: after 24 hours, or right away once you download something.
+    </p>
+    <p class="body-text reveal reveal-d2" style="margin-top:1rem;">
+      Changed your mind? Read through every lesson first. If it's not for you, use the refund button on your Content Engine page in the hub within 24 hours of buying and I will refund you in full, no questions asked, as long as you haven't downloaded the Content Engine, any of the apps or any other file.
     </p>
   </div>
   <div class="includes-grid">
