@@ -15,6 +15,14 @@ document.addEventListener('click', function (e) {
   if (e.target.closest && e.target.closest('#payButton, #paypalButton')) {
     gtag('event', 'begin_checkout', { currency: 'USD' });
     try { localStorage.setItem('cePackageCheckout', String(Date.now())); } catch (e) {}   // thank-you page shows the 4-session package
+    /* What this buyer pays after any code (e.g. XMAS50), read from the total the payment script shows,
+       so the package thank-you page reports the real amount to GA. */
+    try {
+      var paid = Number((document.getElementById('totalPrice').textContent || '').replace(/[^0-9.]/g, ''));
+      var row = document.getElementById('codeRow');
+      var code = row && !row.hidden ? (document.getElementById('codeName').textContent || '').trim() : '';
+      if (paid > 0) localStorage.setItem('cePackagePaid', JSON.stringify({ value: paid, code: code }));
+    } catch (e) {}
   }
 });
 </script>
@@ -1825,8 +1833,7 @@ body.bf-on .bf-after { display:none !important; }
       <p class="co-fine co-center">You finish on PayPal, then come straight back here.</p>
     </div>
     <p class="co-fine" style="text-align:center;"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:inline-block;vertical-align:-1px;margin-right:4px;"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Payments are processed by Stripe. I never see your card number.</p>
-    <p class="co-fine engine-only" style="text-align:center;">Changed your mind? Use the refund button in the hub within 24 hours of buying and I will refund you in full, no questions asked, as long as you have not downloaded the Content Engine, any of the apps or any other file. They come with their full source code, so a download can't be handed back. After a download, or after 24 hours, the sale is final. Questions first? <a href="mailto:ness@digicuratoragency.com" style="color:inherit;">ness@digicuratoragency.com</a></p>
-    <p class="co-fine upgrade-only" style="text-align:center;">You get the full source code the moment you pay, so all sales are final. Questions first? <a href="mailto:ness@digicuratoragency.com" style="color:inherit;">ness@digicuratoragency.com</a></p>
+    <p class="co-fine" style="text-align:center;">Changed your mind? Use the refund button in the hub within 24 hours of buying and I will refund you in full, no questions asked, as long as you have not downloaded the Content Engine, any of the apps or any other file. They come with their full source code, so a download can't be handed back. After a download, or after 24 hours, the sale is final. Questions first? <a href="mailto:ness@digicuratoragency.com" style="color:inherit;">ness@digicuratoragency.com</a></p>
     <p class="co-fine co-center" id="coLicense">By buying, you agree to the license terms. Content Engine is licensed to you alone, under your license key. You can change it for your own use and make content for yourself and your clients, including commercially. You may not share, resell, rebrand or redistribute the app, its code or its prompts.</p>
   </form>
 
