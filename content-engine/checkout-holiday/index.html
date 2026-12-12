@@ -14,6 +14,7 @@ gtag('config', 'G-3YCQ531SGN');
 document.addEventListener('click', function (e) {
   if (e.target.closest && e.target.closest('#payButton, #paypalButton')) {
     gtag('event', 'begin_checkout', { currency: 'USD' });
+    try { localStorage.setItem('cePackageCheckout', String(Date.now())); } catch (e) {}   // thank-you page shows the 4-session package
   }
 });
 </script>
@@ -1572,7 +1573,7 @@ body.bf-on .bf-after { display:none !important; }
           <span class="hd-row-more" aria-hidden="true">+</span>
         </summary>
         <div class="hd-row-body">
-          <p>Monday, Tuesday, Wednesday and Thursday at 11:30 AM ET, in a group of 20. Every session is recorded. <a href="#live">See the four sessions</a></p>
+          <p>Monday, Tuesday, Wednesday and Thursday at 11:30 AM ET, in a group of 10. Every session is recorded. <a href="#live">See the four sessions</a></p>
         </div>
       </details>
 
@@ -1752,7 +1753,7 @@ body.bf-on .bf-after { display:none !important; }
 
       <!-- This week's group is full: the pay form is hidden (holiday.css) and this note shows. -->
       <div class="hd-full live-closed-only">
-        <p><b>This week's group of 20 is full.</b> Sign-up opens again on <b data-group-monday>Monday</b> at 11:30 AM ET, and a new group of 20 starts every Monday.</p>
+        <p><b>This week's group of 10 is full.</b> Sign-up opens again on <b data-group-monday>Monday</b> at 11:30 AM ET, and a new group of 10 starts every Monday.</p>
         <p>Want the Content Engine on its own today? <a href="../checkout/">Go to the regular checkout</a></p>
       </div>
 
@@ -1809,7 +1810,7 @@ body.bf-on .bf-after { display:none !important; }
           <li>Free updates for life to the library, FX, tools and apps</li>
         </ul>
         </details>
-        <p class="co-missing-note">These come only with Live Setup. 20 places in each weekly group, and the next one starts <span data-group-monday>Monday</span> at 11:30 AM ET.</p>
+        <p class="co-missing-note">These come only with Live Setup. 10 places in each weekly group, and the next one starts <span data-group-monday>Monday</span> at 11:30 AM ET.</p>
         <button type="button" class="co-lb-add" id="missingAdd">Add Live Setup · +<span data-price="live">$197</span></button>
       </div>
       <div class="co-missing-done"><span>✓ Live Setup and every bonus are in this order</span><button type="button" class="co-missing-remove" id="missingRemove">Remove</button></div>
@@ -1843,7 +1844,7 @@ body.bf-on .bf-after { display:none !important; }
   <!-- LIVE SETUP: part of every order on this page. The tick box stays for the payment script: ticked and hidden. -->
   <section class="co-upgrade" id="live">
     <div class="co-up-top">
-      <div class="co-step teal"><span class="live-open-only">Included · 20 places in each weekly group</span><span class="live-closed-only">What is in Live Setup · next group starts Monday</span></div>
+      <div class="co-step teal"><span class="live-open-only">Included · 10 places in each weekly group</span><span class="live-closed-only">What is in Live Setup · next group starts Monday</span></div>
       <div class="co-up-clock" data-live-end="2026-11-02T04:59:59Z">Next group starts in <b data-u="d">0</b>d <b data-u="h">00</b>h <b data-u="m">00</b>m</div>
     </div>
     <h2 class="co-up-title">Set it up live with me.<br><em>Posting everywhere by the end of the week.</em></h2>
@@ -1855,14 +1856,14 @@ body.bf-on .bf-after { display:none !important; }
       <li><span>03</span><div><b>Session 3 · Wednesday · The libraries in your extension</b>I show you how to add the 120+ styles and FX Studio to your Chrome extension. Then I show you how to apply the B-roll styles to faceless long-form videos, so you do not need CapCut or any other editing software.</div></li>
       <li><span>04</span><div><b>Session 4 · Thursday · Questions and catch-up</b>Bring your questions. We fix anything that is still not working after the first three sessions.</div></li>
       <li><span>05</span><div><b>Every session recorded</b>Replays are added to your Content Engine area on the hub after each session, and you keep access for life.</div></li>
-      <li><span>06</span><div><b>Small group</b>20 places in every group, and a new group starts every Monday at 11:30 AM ET.</div></li>
+      <li><span>06</span><div><b>Small group</b>10 places in every group, and a new group starts every Monday at 11:30 AM ET.</div></li>
     </ul>
     <label class="co-check">
       <input type="checkbox" id="addLive" checked autocomplete="off">
       <span class="co-box" aria-hidden="true"></span>
       <span class="co-check-text">Live Setup and all the bonuses <span class="co-check-value">($1,324 value)</span></span>
     </label>
-    <p class="co-up-note" id="liveNote">Buy before 11:30 AM ET on <b data-group-monday>Monday</b> to join the group that starts that day. Buy after that and you join the following Monday. A new group of 20 starts every Monday.</p>
+    <p class="co-up-note" id="liveNote">Buy before 11:30 AM ET on <b data-group-monday>Monday</b> to join the group that starts that day. Buy after that and you join the following Monday. A new group of 10 starts every Monday.</p>
     <p class="co-up-note upgrade-only">Upgrade price for Content Engine buyers, while places last. If a session has already happened when you join, you get its replay.</p>
   </section>
 
@@ -1870,7 +1871,7 @@ body.bf-on .bf-after { display:none !important; }
   <section class="co-card waitlist-only" id="waitlist">
     <div class="co-step teal">Live Setup · next group</div>
     <h2 class="co-up-title">Want a place in <em>the next group?</em></h2>
-    <p class="co-up-body">This week's group of 20 is full, and a new group starts every Monday. Join the list to hear first when sign-up for the next group opens. You'll get an email straight away to confirm you're on the list.</p>
+    <p class="co-up-body">This week's group of 10 is full, and a new group starts every Monday. Join the list to hear first when sign-up for the next group opens. You'll get an email straight away to confirm you're on the list.</p>
     <div class="co-fields">
       <label class="co-field"><span>Email</span><input type="email" id="wlEmail" autocomplete="email" placeholder="you@example.com"></label>
       <label class="co-field"><span>Name</span><input type="text" id="wlName" autocomplete="name" placeholder="Your name"></label>
@@ -1924,7 +1925,7 @@ body.bf-on .bf-after { display:none !important; }
       <details><summary>Mac or Windows?</summary><div class="faq-a">Both. Mac: macOS 15 or newer, on Apple Silicon or Intel. Windows: Windows 11, or Windows 10 version 22H2, 64-bit on an Intel or AMD processor (Windows on ARM isn't supported yet). Either one needs 8 GB of memory, about 10 GB free and an admin account. Each has its own one-command setup, with the same course and the same free updates.</div></details>
       <details><summary>Is it a subscription?</summary><div class="faq-a">No. One payment. Your API usage is billed to your own accounts at cost, and I charge nothing per video.</div></details>
       <details class="engine-only" id="refund-policy" open><summary>What is your refund policy?</summary><div class="faq-a">Use the refund button in the hub within 24 hours of buying and I will refund you in full, no questions asked, as long as you have not downloaded the Content Engine, any of the apps or any other file. The Content Engine and the local web apps come with their full source code, so a download can't be handed back. You can read every Content Engine lesson first. The Motion Library and the AISHA and AI Audit courses open when your refund window ends: after 24 hours, or right away once you download. After a download, or after 24 hours, the sale is final.</div></details>
-      <details class="live-only"><summary>When are the live sessions?</summary><div class="faq-a">Every week: session 1 on Monday, session 2 on Tuesday, session 3 on Wednesday and session 4 on Thursday, all at 11:30 AM ET. Buy before 11:30 AM ET on a Monday and you join that day's group. Buy after that and you join the next Monday. Each group has 20 places, and every session is recorded.</div></details>
+      <details class="live-only"><summary>When are the live sessions?</summary><div class="faq-a">Every week: session 1 on Monday, session 2 on Tuesday, session 3 on Wednesday and session 4 on Thursday, all at 11:30 AM ET. Buy before 11:30 AM ET on a Monday and you join that day's group. Buy after that and you join the next Monday. Each group has 10 places, and every session is recorded.</div></details>
       <details class="live-only"><summary>Are the live sessions recorded?</summary><div class="faq-a">Yes, all four. The replays are added to your Content Engine area on the hub after each session. You keep access to them for life. If you miss a session, you can catch up there.</div></details>
     </div>
   </section>

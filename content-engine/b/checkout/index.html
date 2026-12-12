@@ -1419,6 +1419,14 @@ body:not(.bf-on) .bf-only { display:none !important; }
 /* Affiliate link: ?ref=CODE is kept for 60 days (last click wins) and sent with the order. The hub checks the code. */
 (function () { try { var m = /[?&]ref=([a-z0-9]{6,20})(?:&|$)/i.exec(location.search); if (m) localStorage.setItem('ceRef', JSON.stringify({ c: m[1].toLowerCase(), t: Date.now() })); } catch (e) {} })();
 </script>
+<script>
+/* Regular order: clear the package checkout's note so the regular thank-you page shows (see /content-engine/thank-you/). Separate listener, the payment code is untouched. */
+document.addEventListener('click', function (e) {
+  if (e.target.closest && e.target.closest('#payButton, #paypalButton')) {
+    try { localStorage.removeItem('cePackageCheckout'); } catch (err) {}
+  }
+});
+</script>
 </head>
 <body class="sale-over live-over">
 <script>/* Early Black Friday: Live Setup $197 until 2026-12-02T04:59:59Z, then $247 (change prices by hand on 2 Dec) */ if (Date.now() < Date.parse('2026-12-02T04:59:59Z')) document.body.classList.add('bf-on');</script>
