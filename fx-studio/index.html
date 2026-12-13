@@ -290,7 +290,7 @@ body.holiday-on { padding-top: var(--hd-bar); }
 </script>
 </head>
 <body>
-<script>/* Holiday deal until Thursday 31 December 2026, 11:59 PM ET: the bar, the countdown and the $47 price show only before that. */ (function () { if (Date.now() < Date.parse('2027-01-01T04:59:59Z')) document.body.classList.add('holiday-on'); })();</script>
+<script>/* Holiday deal until Thursday 31 December 2026, 11:59 PM ET: the bar, the countdown and the $27 price show only before that. */ (function () { if (Date.now() < Date.parse('2027-01-01T04:59:59Z')) document.body.classList.add('holiday-on'); })();</script>
 
 <div class="hd-marquee holiday-only" role="note" aria-label="Holiday deal">
   <div class="hd-marquee-track" aria-hidden="true">
@@ -305,7 +305,7 @@ body.holiday-on { padding-top: var(--hd-bar); }
     <span class="fx-secure"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure checkout</span>
   </div>
   <span class="fx-badge holiday-off">Half price for a limited time</span>
-  <span class="fx-badge holiday-only">Holiday deal: $47 until 31 December</span>
+  <span class="fx-badge holiday-only">Holiday deal: $27 until 31 December</span>
   <h1 class="fx-title">FX Studio <em>· 190+ effects</em></h1>
   <p class="fx-sub">Pick the effects from a list. Claude Code or Codex edits them into your video.<span>For Reels, TikToks, Shorts and YouTube, from a raw take, an AI avatar or just your voice. Style Builder included.</span></p>
   <div class="hd-deadline holiday-only" data-holiday-end="2027-01-01T04:59:59Z">
@@ -339,7 +339,7 @@ body.holiday-on { padding-top: var(--hd-bar); }
             <tr><td>Style Builder<small>Bonus, $67 value</small></td><td>1</td><td class="fx-free">FREE</td></tr>
           </tbody>
         </table>
-        <p class="fx-save">$134 value. You pay <span data-price="fx">$47</span> and save <span class="holiday-only">65%</span><span class="holiday-off">50%</span>.</p>
+        <p class="fx-save">$134 value. You pay <span data-price="fx">$27</span> and save <span class="holiday-only">80%</span><span class="holiday-off">50%</span>.</p>
 
         <p class="fx-label fx-gap engine-open-only">Optional bonus offer</p>
         <div class="fx-bump engine-open-only" id="engineAddon">
@@ -618,9 +618,9 @@ const API_BASE = (window.CE_CHECKOUT_API || '').replace(/\/+$/, '');
 /* The Engine's flash sale ends Tuesday 1 December 11:59 PM ET (same time as the hub products).
  * After it: Engine $147, and Live Setup adds $180 here so the total matches Engine + Live Setup ($394). */
 const ON_SALE = Date.now() < Date.parse('2026-12-02T04:59:59Z');
-/* Holiday deal: FX Studio $47 until Thursday 31 December 11:59 PM ET, then $67 again. */
+/* Holiday deal: FX Studio $27 until Thursday 31 December 11:59 PM ET, then $67 again. */
 const HOLIDAY = Date.now() < Date.parse('2027-01-01T04:59:59Z');
-const PRICES = { fx: HOLIDAY ? 47 : 67, engine: ON_SALE ? 97 : 147, live: ON_SALE ? 130 : 180 };
+const PRICES = { fx: HOLIDAY ? 27 : 67, engine: ON_SALE ? 97 : 147, live: ON_SALE ? 130 : 180 };
 /* Live Setup groups: sessions Monday, Tuesday and Wednesday at 11:30 AM ET. Buy before Monday 11:30 AM ET and
  * you join that Monday's group, after it the next one. Same rule as the hub (pricing.py group_window_start). */
 const ET = 'America/New_York';
