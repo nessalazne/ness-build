@@ -52,6 +52,54 @@ a { color: inherit; }
 .fx-sub { font-family: var(--font-body); font-weight: 700; font-size: clamp(1rem, 2.2vw, 1.3rem); margin: 10px auto 0; max-width: 680px; }
 .fx-sub span { display: block; font-weight: 500; font-size: 0.95rem; color: #c8bfbf; margin-top: 6px; }
 
+/* Holiday deal until Thursday 31 December 2026, 11:59 PM ET (body.holiday-on, set by the script under <body>).
+   The scrolling bar is a copy of the Content Engine holiday checkout's (checkout-holiday/holiday.css), kept here so that page is never touched. */
+:root { --hd-bar: 44px; }
+@media (max-width: 600px) { :root { --hd-bar: 40px; } }
+body:not(.holiday-on) .holiday-only { display: none !important; }
+body.holiday-on .holiday-off { display: none !important; }
+body.holiday-on { padding-top: var(--hd-bar); }
+@media (min-width: 941px) { body.holiday-on .fx-right { top: calc(var(--hd-bar) + 16px); } }
+.hd-marquee {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 101; height: var(--hd-bar);
+  box-sizing: border-box; padding-bottom: 5px;
+  display: flex; align-items: center; overflow: hidden;
+  background: #B3261E; color: #FBF6EC;
+}
+.hd-marquee::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
+  background: repeating-linear-gradient(135deg, #FFFFFF 0 7px, #D62828 7px 14px);
+}
+.hd-marquee-track { display: flex; flex: 0 0 auto; width: max-content; animation: hd-scroll 60s linear infinite; will-change: transform; }
+.hd-marquee-group { display: flex; flex: 0 0 auto; align-items: center; white-space: nowrap; }
+.hd-marquee-group span {
+  display: inline-flex; align-items: center; padding: 0 14px;
+  font-family: var(--font-body); font-size: 1rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.hd-marquee-group span::after {
+  content: ""; flex: 0 0 auto; width: 18px; height: 18px; margin-left: 28px;
+  background-color: currentColor;
+  -webkit-mask: var(--hd-icon) center / contain no-repeat; mask: var(--hd-icon) center / contain no-repeat;
+}
+.hd-marquee-group span:nth-child(3n+1) { --hd-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l5 6h-2.6l4.1 5h-2.6l4.6 5.5H3.5L8.1 12.5H5.5l4.1-5H7z'/%3E%3Crect x='10.5' y='18' width='3' height='4.5'/%3E%3C/svg%3E"); }
+.hd-marquee-group span:nth-child(3n+2) { --hd-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7'/%3E%3Cpath d='M9.5 3.6L12 6l2.5-2.4M9.5 20.4L12 18l2.5 2.4M2.9 10.5l3.4-.9-.9-3.3M21.1 13.5l-3.4.9.9 3.3M2.9 13.5l3.4.9-.9 3.3M21.1 10.5l-3.4-.9.9-3.3'/%3E%3C/g%3E%3C/svg%3E"); }
+.hd-marquee-group span:nth-child(3n) { --hd-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 8h8.3v4H2.5zM13.2 8h8.3v4h-8.3zM4 13.6h6.8V22H4zM13.2 13.6H20V22h-6.8z'/%3E%3Cpath d='M12 7.4C8.6 7.6 6.4 6 6.9 4 7.5 1.8 10.9 2.6 12 7.4zM12 7.4c3.4.2 5.6-1.4 5.1-3.4C16.5 1.8 13.1 2.6 12 7.4z'/%3E%3C/svg%3E"); }
+.hd-marquee-group span:nth-child(3n)::after { background-color: #F6D58A; }
+@keyframes hd-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 600px) { .hd-marquee-group span { font-size: 0.9375rem; padding: 0 10px; } .hd-marquee-group span::after { width: 16px; height: 16px; margin-left: 20px; } }
+@media (prefers-reduced-motion: reduce) { .hd-marquee-track { animation: none; } }
+/* Countdown in the black header band */
+.hd-deadline { margin-top: 22px; }
+.hd-deadline p { margin: 0; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em; color: var(--paper); }
+.hd-clock { display: inline-flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.hd-clock-unit { display: grid; justify-items: center; gap: 6px; }
+.hd-clock-unit b {
+  min-width: 2.3em; padding: 8px 6px; text-align: center; border-radius: 10px;
+  background: var(--accent); color: #fff;
+  font-weight: 800; font-size: clamp(1.4rem, 3.4vw, 2rem); line-height: 1.1; font-variant-numeric: tabular-nums;
+}
+.hd-clock-unit i { font-style: normal; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #b8aca6; }
+
 /* Two columns */
 .fx-wrap { max-width: 1120px; margin: -10px auto 0; padding: 0 16px 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: 32px; align-items: start; position: relative; }
 .fx-left { padding-top: 44px; }
@@ -242,15 +290,33 @@ a { color: inherit; }
 </script>
 </head>
 <body>
+<script>/* Holiday deal until Thursday 31 December 2026, 11:59 PM ET: the bar, the countdown and the $47 price show only before that. */ (function () { if (Date.now() < Date.parse('2027-01-01T04:59:59Z')) document.body.classList.add('holiday-on'); })();</script>
+
+<div class="hd-marquee holiday-only" role="note" aria-label="Holiday deal">
+  <div class="hd-marquee-track" aria-hidden="true">
+    <div class="hd-marquee-group"><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span></div>
+    <div class="hd-marquee-group"><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span><span>Holiday deal</span></div>
+  </div>
+</div>
 
 <header class="fx-band">
   <div class="fx-top">
     <a href="../" class="fx-brand"><img src="../logo.png" alt="" width="22" height="22" style="border-radius:4px;">AISocialHub</a>
     <span class="fx-secure"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secure checkout</span>
   </div>
-  <span class="fx-badge">Half price for a limited time</span>
+  <span class="fx-badge holiday-off">Half price for a limited time</span>
+  <span class="fx-badge holiday-only">Holiday deal: $47 until 31 December</span>
   <h1 class="fx-title">FX Studio <em>· 190+ effects</em></h1>
   <p class="fx-sub">Pick the effects from a list. Claude Code or Codex edits them into your video.<span>For Reels, TikToks, Shorts and YouTube, from a raw take, an AI avatar or just your voice. Style Builder included.</span></p>
+  <div class="hd-deadline holiday-only" data-holiday-end="2027-01-01T04:59:59Z">
+    <p>Holiday deal ends Thursday 31 December, 11:59 PM ET</p>
+    <div class="hd-clock" aria-hidden="true">
+      <span class="hd-clock-unit"><b data-hu="d">00</b><i>Days</i></span>
+      <span class="hd-clock-unit"><b data-hu="h">00</b><i>Hours</i></span>
+      <span class="hd-clock-unit"><b data-hu="m">00</b><i>Min</i></span>
+      <span class="hd-clock-unit"><b data-hu="s">00</b><i>Sec</i></span>
+    </div>
+  </div>
 </header>
 
 <div class="fx-wrap">
@@ -273,7 +339,7 @@ a { color: inherit; }
             <tr><td>Style Builder<small>Bonus, $67 value</small></td><td>1</td><td class="fx-free">FREE</td></tr>
           </tbody>
         </table>
-        <p class="fx-save">$134 value. You pay <span data-price="fx">$67</span> and save 50%.</p>
+        <p class="fx-save">$134 value. You pay <span data-price="fx">$47</span> and save <span class="holiday-only">65%</span><span class="holiday-off">50%</span>.</p>
 
         <p class="fx-label fx-gap engine-open-only">Optional bonus offer</p>
         <div class="fx-bump engine-open-only" id="engineAddon">
@@ -551,7 +617,9 @@ const API_BASE = (window.CE_CHECKOUT_API || '').replace(/\/+$/, '');
 /* The Engine's flash sale ends Tuesday 1 December 11:59 PM ET (same time as the hub products).
  * After it: Engine $147, and Live Setup adds $180 here so the total matches Engine + Live Setup ($394). */
 const ON_SALE = Date.now() < Date.parse('2026-12-02T04:59:59Z');
-const PRICES = { fx: 67, engine: ON_SALE ? 97 : 147, live: ON_SALE ? 130 : 180 };
+/* Holiday deal: FX Studio $47 until Thursday 31 December 11:59 PM ET, then $67 again. */
+const HOLIDAY = Date.now() < Date.parse('2027-01-01T04:59:59Z');
+const PRICES = { fx: HOLIDAY ? 47 : 67, engine: ON_SALE ? 97 : 147, live: ON_SALE ? 130 : 180 };
 /* Live Setup groups: sessions Monday, Tuesday and Wednesday at 11:30 AM ET. Buy before Monday 11:30 AM ET and
  * you join that Monday's group, after it the next one. Same rule as the hub (pricing.py group_window_start). */
 const ET = 'America/New_York';
@@ -740,6 +808,29 @@ document.querySelectorAll('.fx-thumb, .fx-rv-card').forEach(btn => btn.addEventL
 lightbox.addEventListener('close', () => { lightboxVideo.pause(); lightboxVideo.removeAttribute('src'); lightboxVideo.load(); });
 lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
 lightbox.querySelector('button').addEventListener('click', () => lightbox.close());
+</script>
+<script>
+/* Countdown to the end of the holiday deal (same as the Content Engine holiday checkout). At the end the bar and the clock hide (body loses holiday-on). */
+(function () {
+  var blocks = document.querySelectorAll('[data-holiday-end]');
+  var two = function (v) { return String(v).padStart(2, '0'); };
+  function holidayTick() {
+    var running = false;
+    blocks.forEach(function (el) {
+      var left = Math.floor((Date.parse(el.getAttribute('data-holiday-end')) - Date.now()) / 1000);
+      if (left <= 0) return;
+      running = true;
+      var parts = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24, m: Math.floor(left / 60) % 60, s: left % 60 };
+      Object.keys(parts).forEach(function (u) {
+        var box = el.querySelector('[data-hu="' + u + '"]');
+        if (box) box.textContent = two(parts[u]);
+      });
+    });
+    if (!running) { document.body.classList.remove('holiday-on'); clearInterval(holidayTimer); }
+  }
+  var holidayTimer = setInterval(holidayTick, 1000);
+  holidayTick();
+})();
 </script>
 </body>
 </html>
